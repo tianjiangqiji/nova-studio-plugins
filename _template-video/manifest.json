@@ -1,6 +1,6 @@
 {
   "apiVersion": 1,
-  "id": "_template-video",
+  "id": "template-video",
   "name": "视频模型极简模板",
   "version": "1.0.0",
   "kind": "video",
