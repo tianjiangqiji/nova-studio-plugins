@@ -2,20 +2,27 @@
 
 [English](README.md) · **简体中文**
 
-[Nova Studio](https://github.com/tianjiangqiji/nova-image-studio) 视频插件合集与开发者规范。
+[Nova Studio](https://github.com/tianjiangqiji/nova-image-studio) 官方插件合集与开发者规范。
 
-Nova Studio 支持两种插件开发模式，推荐使用**极简双文件模式**：
+Nova Studio 插件体系支持**纯模型供应商（文本 / 图像）**、**插件化视频工作台**以及**多能力合一插件包**（同时覆盖文本、图像与视频），提供三种打包形态：
 
-### 1. 极简 JS 驱动模式（推荐）
-只需**一个描述文件 + 一个 JS 纯函数驱动**，无需手写繁琐的 `ui.schema.json` 与 `provider.json`。UI 由宿主智能合成器自动推导，前端零侵入。
+### 1. 纯供应商 / 赞助商单文件模式（仅 `text` / `image`）
+只需 **1 个 `manifest.json`**（无须 `index.js`、`ui.schema.json` 或 `provider.json`）。安装后会自动出现在「设置 → 模型配置」顶部的**「内置供应商」**卡片中，用户选中后只需填写 API Key 即可使用（不在「设置 → 插件」显示视频密钥框）。
+```
+my-provider/
+└── manifest.json      # 供应商元信息、默认 URL、权限白名单、赞助商卡片、预设模型与分类规则
+```
+
+### 2. 极简 JS 驱动模式（视频 / 多能力推荐）
+只需**一个描述文件 + 一个 JS 纯函数驱动**，无需手写繁琐的 `ui.schema.json` 与 `provider.json`。UI 由宿主智能合成器自动推导，前端零侵入；若在 `capabilities` 中同时声明 `["text", "image", "video"]`，即可一个插件包打通对话、出图与视频生成。
 ```
 my-plugin/
-├── manifest.json      # 插件元信息、支持模型、时长/比例、权限白名单
-├── index.js           # 纯函数驱动：组装请求、轮询、解析产物
-└── fixtures/          # 离线自检用例（可选）
+├── manifest.json      # 插件元信息、能力声明、支持模型、时长/比例、权限白名单
+├── index.js           # 纯函数驱动：组装请求、轮询、解析产物（视频能力需要）
+└── fixtures/          # 离线自检用例（推荐提供）
 ```
 
-### 2. 经典三 JSON 声明式模式（兼容）
+### 3. 经典三 JSON 声明式模式（兼容）
 ```
 my-plugin/
 ├── manifest.json      # 插件信息
@@ -26,10 +33,11 @@ my-plugin/
 
 ## 仓库里有什么
 
-| 目录 | 模式 | 说明 |
+| 目录 | 形态 | 说明 |
 | --- | --- | --- |
-| [`_template-video/`](_template-video/) | 极简双文件 | **官方推荐模板**。基于 JS 纯函数驱动，自动推导 UI，复制它开始开发。 |
-| [`sora/`](sora/) | 极简双文件 | **OpenAI Sora 实战插件**。标准 30 行 JS 驱动，包含完整 fixtures。 |
+| [`_template-provider/`](_template-provider/) | 单文件供应商 | **内置/赞助商文本+图像模板**。仅含一个 `manifest.json`，含预设模型与 `modelRules` 示例。 |
+| [`_template-video/`](_template-video/) | 极简双文件 | **官方推荐视频模板**。基于 JS 纯函数驱动，自动推导 UI，复制它开始开发。 |
+| [`sora/`](sora/) | 极简双文件 | **OpenAI Sora 实战插件**。标准 JS 驱动，包含完整 fixtures。 |
 | [`_example-video/`](_example-video/) | 三 JSON 声明式 | 经典声明式模板（兼容原有规范）。 |
 
 > 以 `_` 开头的目录在宿主扫描时会自动跳过，因此可以将整个仓库直接克隆到 `backend/plugins/` 下。
@@ -59,11 +67,45 @@ cd tmp && git sparse-checkout set sora && mv sora .. && cd .. && rm -rf tmp
 
 ## 极简开发指南（推荐）
 
+- 若接入**纯文本 / 图像 API 供应商或赞助商**：复制 `_template-provider` 为 `my-provider` 并修改 `manifest.json` 即可（见 [`_template-provider/README.zh-CN.md`](_template-provider/README.zh-CN.md)）。
+- 若接入**视频生成或三合一供应商**：复制 `_template-video` 为 `my-plugin`，参阅 [`_template-video/README.zh-CN.md`](_template-video/README.zh-CN.md)。
+
 ```bash
-cp -r _template-video my-plugin
+cp -r _template-provider my-provider   # 仅文本/图像模型供应商
+# 或
+cp -r _template-video my-plugin        # 视频或文本/图像/视频三合一插件
 ```
 
-详细编写规范请直接参阅 [`_template-video/README.zh-CN.md`](_template-video/README.zh-CN.md)。
+### 内置供应商与赞助商卡片 `manifest.json` 定制指南
+
+当插件在 `manifest.json` 中声明 `capabilities`（如 `["text", "image"]` 或 `["text", "image", "video"]`，或 `kind: "provider"`）且包含 `credential.defaultBaseUrl` 时，宿主会在「设置 → 模型配置」自动展示以下两个可定制界面区域：
+
+1. **能力与密钥入口隔离**：
+   - **仅 `text` / `image`**：只在「设置 → 模型配置」提供一键接入与密钥配置，**不会**在「设置 → 插件」生成多余输入框；文本与图片模型密钥在模型配置里填写，也支持通过 `/v1/models` 自动识别与分类。
+   - **同时含 `video`**（如 `["text", "image", "video"]`）：在「模型配置」接入文本/图像能力，**视频生成所需 API Key 则在「设置 → 插件」单独填写**，界面会自动给出提示。
+
+2. **区域一：「内置供应商」选择卡片（顶部列表）**：
+   - `manifest.name` → 卡片左上角标题（供应商名称）
+   - `manifest.sponsor.badge` → 卡片右上角身份徽章（如 `"官方自营"`、`"赞助商"`）
+   - `manifest.description` → 卡片中部简介文案（最多显示 2 行）
+   - `manifest.capabilities` → 卡片左下角能力标签（按序渲染为 `文本`、`图片`、`视频`）
+
+3. **区域二：选中后的供应商介绍横幅（编辑器顶部）**（由 `manifest.sponsor` 控制）：
+   - `manifest.name` + `manifest.sponsor.badge` → 横幅左上角标题与徽章；若 `capabilities` 含 `"video"`，徽章旁会自动出现「视频密钥请在『设置 → 插件』单独填写」提示胶囊
+   - `manifest.sponsor.links` → 横幅右上角快捷外链（`[{ "label": "控制台", "url": "https://..." }]`）
+   - `manifest.sponsor.summary` → 横幅正文详细介绍
+   - `manifest.sponsor.highlights` → 亮点项目符号列表（`string[]`）
+   - `manifest.sponsor.perks` → 底部高亮专属福利栏，支持纯字符串或对象 `{ "title", "description", "code", "url" }`（带优惠码胶囊与「打开入口」按钮）
+
+4. **Base URL 修改权限（默认锁定）**：
+   - 只要 `manifest.json` 声明了 `credential.defaultBaseUrl`，`credential.baseUrlEditable` **默认值为 `false`**：Base URL 在「模型配置」与「插件设置」均不可编辑，且后端会拒绝被篡改的 `baseUrl`。
+   - 如确需允许用户切换备用/反代域名，必须在 `manifest.json` 显式配置 `"credential": { ..., "baseUrlEditable": true }`，并把所有允许域名写入 `permissions.hosts`。
+   - 宿主若在 `backend/.env` 设置 `NOVA_LOCK_PROVIDERS=true`，则会全局强制锁定全部供应商 URL 并屏蔽新增自定义站。
+
+5. **预设模型与 `/models` 自动识别（`manifest.provider`）**：
+   - `provider.defaultKind`（`openai-compatible` / `google-gemini` / `anthropic`）与 `provider.listProtocol`（`openai` / `google` / `anthropic`）
+   - `provider.presetModels`：选中内置供应商时预填的默认文本/图像模型及协议、最大参考图数等参数
+   - `provider.modelRules`：点击「从 `/v1/models` 获取模型」时按正则 `match` 自动分配 `uses`（`text` / `image` / `video`）、协议、参数或 `ignore: true`。
 
 ### 前端 UI 兼容与新模式扩展原理
 1. **为什么不需要写 React 组件？**
@@ -140,17 +182,18 @@ JSON 文件。写完用上面的校验器验一遍即可。
 欢迎 PR。合并前会看这几点：
 
 - `NOVA_PLUGINS_DIR=... node .../verify.js <your-plugin>` 通过
-- 至少 3 个 fixtures：一个正常完成、一个上游失败、一个带参考素材
-- `permissions.hosts` 只列上游 API 的域名，不要图省事列通配或产物 CDN
+- 包含 `"video"` 能力的插件至少提供 3 个 fixtures：一个正常完成、一个上游失败、一个带参考素材；纯 `text` / `image` 供应商单文件包无须 fixtures
+- `permissions.hosts` 只列上游 API 的域名，不要图省事列通配或产物 CDN；若开放 `credential.baseUrlEditable: true`，需在其中列全允许域名
 - 不含任何 API Key、账号、内网地址
 - `price` 要么写真实申报价，要么整个字段删掉（不写就不显示价格，不会显示 ¥0.00）
 
 ## 安全说明
 
-- 插件包是**纯数据**，宿主不会 eval 它的任何内容。协议刻意不支持可执行代码。
-- 插件只能访问 `permissions.hosts` 里申报过的主机；私有网段与回环地址一律拒绝（SSRF 防线）。
+- 纯供应商与声明式插件包均为**纯 JSON 数据**；JS 驱动仅在服务端隔离的插件运行时中按纯函数契约执行，前端完全不运行插件代码。
+- 插件与代理请求只能访问 `permissions.hosts` 里申报过的主机；私有网段与回环地址一律拒绝（SSRF 防线）。
+- 声明了 `credential.defaultBaseUrl` 的内置供应商默认禁止修改 Base URL（`credential.baseUrlEditable` 默认 `false`），防止凭据被诱导发往未知域名。
 - API Key 存在用户浏览器本地，服务器不持有任何人的密钥；插件包里当然也不该有。
-- 装插件前建议 `cat` 一遍这三个 JSON——纯 JSON 的意义就在于一眼能审完。
+- 安装第三方插件前建议先审阅 `manifest.json`（及可选的 `index.js`）。
 
 ## 许可
 

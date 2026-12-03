@@ -1,0 +1,103 @@
+{
+  "apiVersion": 1,
+  "id": "template-provider",
+  "name": "Example API",
+  "version": "1.0.0",
+  "kind": "provider",
+  "capabilities": ["text", "image"],
+  "description": "统一多模型中转示例，只需填写 API Key 即可接入文本与图像模型",
+  "author": "Your Team",
+  "homepage": "https://api.example.com",
+  "outputs": ["text", "image"],
+  "credential": {
+    "source": "client",
+    "label": "API Key",
+    "defaultBaseUrl": "https://api.example.com",
+    "baseUrlEditable": false,
+    "helpUrl": "https://api.example.com/console/token"
+  },
+  "permissions": {
+    "hosts": ["api.example.com"]
+  },
+  "sponsor": {
+    "badge": "赞助商",
+    "summary": "统一平台支持 OpenAI、Anthropic 与 Google Gemini 协议，点击内置供应商卡片即可预填默认地址、品牌说明与预设模型。",
+    "highlights": [
+      "兼容 OpenAI Responses / Chat Completions、Anthropic Messages 与 Google Gemini",
+      "预设常用文本对话与高精度生图模型规则，拉取 /v1/models 时自动补全协议与上限",
+      "如需同时支持插件化视频生成，可在 capabilities 追加 \"video\" 并补充驱动与 models[]"
+    ],
+    "perks": {
+      "title": "专属福利",
+      "description": "注册并输入优惠码即可领取 Nova Studio 专属体验额度",
+      "code": "NOVA2026",
+      "url": "https://api.example.com/register?ref=nova"
+    },
+    "links": [
+      { "label": "控制台", "url": "https://api.example.com" },
+      { "label": "API 令牌", "url": "https://api.example.com/console/token" }
+    ]
+  },
+  "provider": {
+    "defaultKind": "openai-compatible",
+    "listProtocol": "openai",
+    "presetModels": [
+      {
+        "modelId": "gpt-6.2-astra",
+        "name": "GPT-6.2 Astra",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "claude-sonnet-4-5",
+        "name": "Claude Sonnet 4.5",
+        "uses": ["text"],
+        "textProtocol": "anthropic-messages"
+      },
+      {
+        "modelId": "gpt-image-2",
+        "name": "GPT Image 2",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gemini-3-pro-image-preview",
+        "name": "Gemini 3 Pro Image",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      }
+    ],
+    "modelRules": [
+      {
+        "match": "^claude-",
+        "uses": ["text"],
+        "textProtocol": "anthropic-messages"
+      },
+      {
+        "match": "(gemini-.*image|nano-banana)",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "match": "^gpt-image",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "match": "^gpt-",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      }
+    ]
+  }
+}

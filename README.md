@@ -2,20 +2,27 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Video plugin packs and developer guidelines for [Nova Studio](https://github.com/tianjiangqiji/nova-image-studio).
+Provider & video plugin packs and developer guidelines for [Nova Studio](https://github.com/tianjiangqiji/nova-image-studio).
 
-Nova Studio supports two plugin development modes, with the **Minimal Two-File Mode** recommended:
+Nova Studio supports **built-in/sponsor text & image model providers**, **plugin-based video workbenches**, and **unified multi-capability packs** (`text` + `image` + `video`) across three packaging forms:
 
-### 1. Minimal JS Driver Mode (Recommended)
-Only **1 manifest file + 1 pure JS driver file**. No tedious `ui.schema.json` or `provider.json` needed. The UI is synthesized automatically by the backend without front-end intrusion.
+### 1. Single-File Provider / Sponsor Mode (`text` / `image` only)
+Only **1 `manifest.json` file** (no `index.js`, `ui.schema.json`, or `provider.json` needed). Appears automatically under **Built-in Providers** (`内置供应商`) in **Settings → Models**, where users simply fill in their API Key (no redundant Key box appears in Settings → Plugins).
+```
+my-provider/
+└── manifest.json      # Metadata, defaultBaseUrl, host allowlist, sponsor card, presets & rules
+```
+
+### 2. Minimal JS Driver Mode (Recommended for Video / Multi-Capability)
+Only **1 manifest file + 1 pure JS driver file**. No tedious `ui.schema.json` or `provider.json` needed. The UI is synthesized automatically by the backend without front-end intrusion; declare `"capabilities": ["text", "image", "video"]` to expose one unified provider across Chat, Image Generation, and Video.
 ```
 my-plugin/
-├── manifest.json      # Metadata, models, durations/aspect ratios, allowed hosts
+├── manifest.json      # Metadata, capabilities, models, durations/aspect ratios, allowed hosts
 ├── index.js           # Pure JS driver: build submit, query status, parse results
-└── fixtures/          # Offline contract fixtures (optional)
+└── fixtures/          # Offline contract fixtures (recommended)
 ```
 
-### 2. Classic Declarative Mode (Supported)
+### 3. Classic Declarative Mode (Supported)
 ```
 my-plugin/
 ├── manifest.json      # Metadata
@@ -26,10 +33,11 @@ my-plugin/
 
 ## What's in here
 
-| Directory | Mode | Description |
+| Directory | Format | Description |
 | --- | --- | --- |
-| [`_template-video/`](_template-video/) | Two-File Driver | **Official recommended template**. Pure JS driver, auto UI synthesis. Copy it to start. |
-| [`sora/`](sora/) | Two-File Driver | **OpenAI Sora production plugin**. Clean 30-line JS driver with full fixtures. |
+| [`_template-provider/`](_template-provider/) | Single-File Provider | **Built-in / sponsor provider template** (`text` & `image`). Single `manifest.json` with sponsor banner & `modelRules`. |
+| [`_template-video/`](_template-video/) | Two-File Driver | **Official recommended video template**. Pure JS driver, auto UI synthesis. Copy it to start. |
+| [`sora/`](sora/) | Two-File Driver | **OpenAI Sora production plugin**. Clean JS driver with full fixtures. |
 | [`_example-video/`](_example-video/) | Declarative | Classic 3-JSON declarative template. |
 
 > Directories prefixed with `_` are automatically ignored by the host during scanning.
@@ -59,11 +67,47 @@ Or the simplest way — download the zip and drag the plugin directory into `bac
 
 ## Writing a plugin
 
+- **Text / image provider or sponsor pack**: copy `_template-provider` to `my-provider` and follow [`_template-provider/README.md`](_template-provider/README.md).
+- **Video or multi-capability pack**: copy `_template-video` (JS driver) or `_example-video` (3-JSON declarative) to `my-plugin`.
+
 ```bash
-cp -r _example-video my-plugin
+cp -r _template-provider my-provider   # Text/image provider only
+# or
+cp -r _template-video my-plugin        # Video or text/image/video combined
 ```
 
-Then follow [`_example-video/README.md`](_example-video/README.md) and change four things. Start by
+### Customizing Built-in Providers & Sponsor Cards in `manifest.json`
+
+When a plugin declares `capabilities` (e.g. `["text", "image"]` or `["text", "image", "video"]`, or `kind: "provider"`) with `credential.defaultBaseUrl`, the host renders two customizable UI regions inside **Settings → Models**:
+
+1. **Capability Routing**:
+   - **`text` / `image` only**: shown only under **Built-in Providers** (`内置供应商`) in Model Settings; no redundant key input is shown in **Settings → Plugins**. Models can be pre-populated or synced via `/v1/models`.
+   - **Includes `video`**: text & image models are added in Model Settings, while the dedicated **Video API Key** input lives under **Settings → Plugins** (automatically noted in the banner).
+
+2. **Top Selection Card ("内置供应商")**:
+   - `manifest.name` → card title (top-left)
+   - `manifest.sponsor.badge` → badge pill (top-right, e.g. `"Official"`, `"Sponsor"`)
+   - `manifest.description` → short summary (clamped to 2 lines)
+   - `manifest.capabilities` → capability pills (Text / Image / Video)
+
+3. **Bottom Sponsor Intro Banner (below the selection row)** (configured via `manifest.sponsor`):
+   - `manifest.name` + `manifest.sponsor.badge` → banner title & badge (plus automatic video-key reminder pill when `"video"` is in `capabilities`)
+   - `manifest.sponsor.links` → top-right external links (`[{ "label", "url" }]`)
+   - `manifest.sponsor.summary` → main intro paragraph
+   - `manifest.sponsor.highlights` → bullet points (`string[]`)
+   - `manifest.sponsor.perks` → highlighted bottom bar: plain string or `{ title, description, code, url }`
+
+4. **Base URL Edit Permission (`credential.baseUrlEditable`)**:
+   - **Locked by default**: whenever `credential.defaultBaseUrl` is set, `credential.baseUrlEditable` defaults to **`false`**. The Base URL field is read-only in both Model Settings and Plugin Settings, and backend save/task validation rejects modified URLs.
+   - **Allow editing**: explicitly set `"baseUrlEditable": true` inside `manifest.credential` and include all allowed hostnames in `permissions.hosts`.
+   - **Global env lock**: `NOVA_LOCK_PROVIDERS=true` in `backend/.env` forces all provider URLs read-only and blocks custom external URLs globally.
+
+5. **Preset Models & `/v1/models` Rules (`manifest.provider`)**:
+   - `provider.defaultKind` (`openai-compatible` / `google-gemini` / `anthropic`) and `provider.listProtocol` (`openai` / `google` / `anthropic`)
+   - `provider.presetModels`: pre-populated text/image models with protocols, `maxRefImages`, `maxOutputSize`, and `supportsAdvancedParams`
+   - `provider.modelRules`: regex rules (`match`) applied during `/v1/models` sync to assign `uses`, protocol, or `ignore: true`.
+
+Then follow [`_example-video/README.md`](_example-video/README.md) (for declarative mode) or [`_template-video/README.md`](_template-video/README.md). Start by
 setting `manifest.json`'s `id` to `my-plugin` — **the `id` must match the directory name**. The core
 idea in one line: **don't write rules, write facts.**
 
@@ -134,21 +178,18 @@ produce all three JSON files directly. Validate the result with the verifier abo
 PRs welcome. Before merging we look at:
 
 - `NOVA_PLUGINS_DIR=... node .../verify.js <your-plugin>` passes
-- At least 3 fixtures: one normal completion, one upstream failure, one with reference media
+- Packs with `"video"` capability provide at least 3 fixtures: one normal completion, one upstream failure, and one with reference media (single-file text/image providers do not need fixtures)
 - `permissions.hosts` lists only the upstream API's domains — no wildcards, no artifact CDNs
 - No API keys, accounts or internal addresses anywhere in the pack
 - `price` either states the real declared price or is omitted entirely (omitted means no price is shown, never ¥0.00)
 
 ## Security notes
 
-- Plugin packs are **pure data**; the host never evals any part of them. The protocol deliberately has
-  no support for executable code.
-- A plugin may only reach hosts declared in `permissions.hosts`; private ranges and loopback addresses
-  are always refused (SSRF defence).
-- API keys live in the user's browser — the server holds nobody's key, and a plugin pack certainly
-  shouldn't contain one.
-- Before installing, `cat` the three JSON files. Being plain JSON is the whole point: you can audit a
-  pack at a glance.
+- Single-file provider packs and declarative packs are **pure JSON data**; JS drivers execute strictly as isolated server-side functions — the frontend never runs plugin code.
+- A plugin may only reach hosts declared in `permissions.hosts`; private ranges and loopback addresses are always refused (SSRF defence).
+- Built-in providers with `credential.defaultBaseUrl` lock Base URL editing by default (`credential.baseUrlEditable: false`) so credentials are not redirected to unintended hosts.
+- API keys live in the user's browser — the server holds nobody's key, and a plugin pack certainly shouldn't contain one.
+- Always inspect `manifest.json` (and optional `index.js`) before installing third-party packs.
 
 ## License
 
