@@ -1,0 +1,13 @@
+{
+  "facets": {
+    "tier": "kling-4.0",
+    "resolution": "1080p"
+  },
+  "fields": {
+    "mode": "multi-reference",
+    "aspectRatio": "21:9",
+    "seconds": 10,
+    "prompt": "雨夜霓虹街道，镜头缓慢推进"
+  },
+  "media": {}
+}

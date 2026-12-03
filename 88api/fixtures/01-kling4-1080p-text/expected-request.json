@@ -1,0 +1,12 @@
+{
+  "model": "kling-4.0@1080p",
+  "method": "POST",
+  "url": "https://upstream.test/v1/videos",
+  "body": {
+    "model": "kling-4.0",
+    "prompt": "雨夜霓虹街道，镜头缓慢推进",
+    "seconds": 10,
+    "resolution": "1080p",
+    "aspect_ratio": "21:9"
+  }
+}

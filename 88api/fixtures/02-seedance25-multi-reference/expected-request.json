@@ -1,0 +1,22 @@
+{
+  "model": "doubao-seedance-2.5@720p",
+  "method": "POST",
+  "url": "https://upstream.test/v1/videos",
+  "body": {
+    "model": "doubao-seedance-2.5",
+    "prompt": "参考图1的人物在参考视频的场景里跳舞，配参考音频的节奏",
+    "seconds": 15,
+    "resolution": "720p",
+    "aspect_ratio": "9:16",
+    "images": [
+      "https://host.test/api/nova/plugin-media/a.png",
+      "https://host.test/api/nova/plugin-media/b.png"
+    ],
+    "videos": [
+      "https://host.test/api/nova/plugin-media/c.mp4"
+    ],
+    "audios": [
+      "https://host.test/api/nova/plugin-media/d.mp3"
+    ]
+  }
+}

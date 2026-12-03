@@ -1,0 +1,16 @@
+{
+  "model": "minimax-h3@768p",
+  "method": "POST",
+  "url": "https://upstream.test/v1/videos",
+  "body": {
+    "model": "minimax-h3",
+    "prompt": "人物从微笑转头望向远方",
+    "seconds": 6,
+    "resolution": "768p",
+    "aspect_ratio": "16:9",
+    "metadata": {
+      "first_frame_image": "https://host.test/api/nova/plugin-media/start.png",
+      "last_frame_image": "https://host.test/api/nova/plugin-media/end.png"
+    }
+  }
+}

@@ -1,0 +1,705 @@
+{
+  "apiVersion": 1,
+  "id": "88api",
+  "name": "88API",
+  "version": "1.0.0",
+  "kind": "provider",
+  "capabilities": [
+    "text",
+    "image",
+    "video"
+  ],
+  "description": "一站式大模型 API 网关，GPT / Claude / Gemini / Grok、主流生图与视频模型一个 Key 全部调用",
+  "author": "88API",
+  "homepage": "https://88api.ai/register?aff=90gU",
+  "outputs": [
+    "text",
+    "image",
+    "video"
+  ],
+  "credential": {
+    "source": "client",
+    "label": "88API Key",
+    "defaultBaseUrl": "https://api.88api.ai",
+    "baseUrlEditable": false,
+    "helpUrl": "https://88api.ai/console/token"
+  },
+  "permissions": {
+    "hosts": [
+      "api.88api.ai"
+    ]
+  },
+  "sponsor": {
+    "badge": "赞助商",
+    "summary": "88API 是兼容 OpenAI、Anthropic、Google Gemini 原生协议的统一网关，覆盖 GPT-6.2、Claude Opus / Sonnet 5.5、Gemini 4、Grok、DeepSeek、Qwen、Kimi、GLM 等文本模型，以及 GPT Image 2.6、Gemini Nano Banana 2.1、Grok Imagine 2.0、Seedream 5.5 等生图模型；视频支持 Seedance 2.0 / 2.5、可灵 Kling 3.0 / 4.0、MiniMax H3 / H3 EVO、MAGI-2、Grok Imagine Video、Gemini Omni、通义万相 Wan 3.0。",
+    "highlights": [
+      "原生多协议：OpenAI Responses / Chat Completions、Anthropic Messages、Gemini generateContent 都能直接用",
+      "生图预设涵盖 GPT Image 2 ~ 2.6、Gemini 3 Pro Image / Nano Banana 2.1（最高 4K）与 Grok Imagine 2.0",
+      "视频插件内置 17 个视频模型，支持文生、首尾帧和参考图 / 视频 / 音频，最长 30 秒、最高 4K",
+      "按量计费，控制台可按模型分组创建令牌；视频请用「视频模型」分组的令牌"
+    ],
+    "perks": {
+      "title": "获取 API Key",
+      "description": "通过入口注册 88API 后在「令牌」页面创建 API Key，分组选要用的模型所在分组（或自动分组），填到这里即可使用",
+      "url": "https://88api.ai/register?aff=90gU"
+    },
+    "links": [
+      {
+        "label": "注册 / 获取 Key",
+        "url": "https://88api.ai/register?aff=90gU"
+      },
+      {
+        "label": "模型与价格",
+        "url": "https://88api.ai/pricing"
+      },
+      {
+        "label": "接入文档",
+        "url": "https://88api.ai/zh/docs/"
+      }
+    ]
+  },
+  "provider": {
+    "defaultKind": "openai-compatible",
+    "listProtocol": "openai",
+    "presetModels": [
+      {
+        "modelId": "gpt-6.2-astra",
+        "name": "GPT-6.2 Astra",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gpt-6.2-sol",
+        "name": "GPT-6.2 Sol",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "anthropic-messages"
+      },
+      {
+        "modelId": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "anthropic-messages"
+      },
+      {
+        "modelId": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "google-gemini"
+      },
+      {
+        "modelId": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "google-gemini"
+      },
+      {
+        "modelId": "grok-4.7",
+        "name": "Grok 4.7",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "deepseek-v4.1-flash",
+        "name": "DeepSeek V4.1 Flash",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "qwen3.8-max",
+        "name": "Qwen 3.8 Max",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "gpt-image-2",
+        "name": "GPT Image 2",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gpt-image-2.6-flare",
+        "name": "GPT Image 2.6 Flare",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gemini-3-pro-image",
+        "name": "Gemini 3 Pro Image",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "modelId": "gemini-3.1-flash-image",
+        "name": "Gemini 3.1 Flash Image",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "modelId": "gemini-nano-banana-2.1",
+        "name": "Gemini Nano Banana 2.1",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "modelId": "grok-imagine-image-2.0",
+        "name": "Grok Imagine Image 2.0",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "grok",
+        "maxRefImages": 5,
+        "maxOutputSize": "2K"
+      }
+    ],
+    "modelRules": [
+      {
+        "match": "(embedding|rerank|moderation)",
+        "ignore": true
+      },
+      {
+        "match": "^(doubao-seedance-|kling-|minimax-h3|magi-|wan[0-9.]+-video|grok-imagine-video|gemini-omni-|video-upscale)",
+        "uses": [
+          "video"
+        ]
+      },
+      {
+        "match": "^grok-(tts|stt|voice)",
+        "uses": [
+          "audio"
+        ]
+      },
+      {
+        "match": "^grok-imagine-(image|edit)",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "grok",
+        "maxRefImages": 3,
+        "maxOutputSize": "2K"
+      },
+      {
+        "match": "^(az-)?gpt-image-",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "match": "^gemini-.*(image|nano-banana)",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "match": "^doubao-seedream-",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 10,
+        "maxOutputSize": "2K"
+      },
+      {
+        "match": "^midjourney-",
+        "uses": [
+          "image"
+        ],
+        "imageProtocol": "openai",
+        "maxRefImages": 10,
+        "maxOutputSize": "2K"
+      },
+      {
+        "match": "^claude-",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "anthropic-messages"
+      },
+      {
+        "match": "^gemini-",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "google-gemini"
+      },
+      {
+        "match": "^(gpt-[56]|codex-)",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "match": "^(grok-|deepseek-|qwen|kimi-|glm-|mimo-|hy[0-9]|minimax-m)",
+        "uses": [
+          "text"
+        ],
+        "textProtocol": "openai-chat-completions"
+      }
+    ]
+  },
+  "mode": "script",
+  "media": {
+    "images": {
+      "maxCount": 30
+    },
+    "videos": {
+      "maxCount": 10
+    },
+    "audios": {
+      "maxCount": 10
+    }
+  },
+  "runtime": {
+    "submitTimeoutMs": 120000,
+    "pollTimeoutMs": 20000,
+    "pollIntervalMs": 15000,
+    "maxPollMs": 10800000
+  },
+  "models": [
+    {
+      "id": "doubao-seedance-2.5@480p",
+      "name": "Seedance 2.5 480P",
+      "shortName": "SD 2.5 480P",
+      "description": "480p–4K · 4–30 秒 · 30 图 / 10 视频 / 10 音频 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.5@720p",
+      "name": "Seedance 2.5 720P",
+      "shortName": "SD 2.5 720P",
+      "description": "480p–4K · 4–30 秒 · 30 图 / 10 视频 / 10 音频 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.5@1080p",
+      "name": "Seedance 2.5 1080P",
+      "shortName": "SD 2.5 1080P",
+      "description": "480p–4K · 4–30 秒 · 30 图 / 10 视频 / 10 音频 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.5@4k",
+      "name": "Seedance 2.5 4K",
+      "shortName": "SD 2.5 4K",
+      "description": "480p–4K · 4–30 秒 · 30 图 / 10 视频 / 10 音频 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.5-flash@480p",
+      "name": "Seedance 2.5 Flash 480P",
+      "shortName": "SD 2.5 Flash 480P",
+      "description": "480p / 720p · 4–30 秒 · 10 图 / 5 视频 / 5 音频 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.5-flash@720p",
+      "name": "Seedance 2.5 Flash 720P",
+      "shortName": "SD 2.5 Flash 720P",
+      "description": "480p / 720p · 4–30 秒 · 10 图 / 5 视频 / 5 音频 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.0@480p",
+      "name": "Seedance 2.0 480P",
+      "shortName": "SD 2.0 480P",
+      "description": "480p–4K · 4–15 秒 · 9 图 / 3 视频 / 3 音频 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.0@720p",
+      "name": "Seedance 2.0 720P",
+      "shortName": "SD 2.0 720P",
+      "description": "480p–4K · 4–15 秒 · 9 图 / 3 视频 / 3 音频 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.0@1080p",
+      "name": "Seedance 2.0 1080P",
+      "shortName": "SD 2.0 1080P",
+      "description": "480p–4K · 4–15 秒 · 9 图 / 3 视频 / 3 音频 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.0@4k",
+      "name": "Seedance 2.0 4K",
+      "shortName": "SD 2.0 4K",
+      "description": "480p–4K · 4–15 秒 · 9 图 / 3 视频 / 3 音频 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.0-fast@480p",
+      "name": "Seedance 2.0 Fast 480P",
+      "shortName": "SD 2.0 Fast 480P",
+      "description": "480p / 720p · 4–15 秒 · 极速版 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.0-fast@720p",
+      "name": "Seedance 2.0 Fast 720P",
+      "shortName": "SD 2.0 Fast 720P",
+      "description": "480p / 720p · 4–15 秒 · 极速版 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.0-mini@480p",
+      "name": "Seedance 2.0 Mini 480P",
+      "shortName": "SD 2.0 Mini 480P",
+      "description": "480p / 720p · 4–15 秒 · 轻量版 · 按 token 计费"
+    },
+    {
+      "id": "doubao-seedance-2.0-mini@720p",
+      "name": "Seedance 2.0 Mini 720P",
+      "shortName": "SD 2.0 Mini 720P",
+      "description": "480p / 720p · 4–15 秒 · 轻量版 · 按 token 计费"
+    },
+    {
+      "id": "kling-4.0@720p",
+      "name": "可灵 Kling 4.0 720P",
+      "shortName": "Kling 4.0 720P",
+      "description": "720p / 1080p · 3–30 秒 · 10 图 / 5 视频 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.5,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "kling-4.0@1080p",
+      "name": "可灵 Kling 4.0 1080P",
+      "shortName": "Kling 4.0 1080P",
+      "description": "720p / 1080p · 3–30 秒 · 10 图 / 5 视频 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.8,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "kling-4.0-flash@720p",
+      "name": "可灵 Kling 4.0 Flash 720P",
+      "shortName": "Kling 4.0 Flash 720P",
+      "description": "720p · 3–20 秒 · 只支持首帧 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.3,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "kling-3.0@720p",
+      "name": "可灵 Kling 3.0 720P",
+      "shortName": "Kling 3.0 720P",
+      "description": "720p / 1080p · 3–15 秒 · 最多 2 张图 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.4,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "kling-3.0@1080p",
+      "name": "可灵 Kling 3.0 1080P",
+      "shortName": "Kling 3.0 1080P",
+      "description": "720p / 1080p · 3–15 秒 · 最多 2 张图 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.6,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "kling-3.0-omni@1080p",
+      "name": "可灵 Kling 3.0 Omni 1080P",
+      "shortName": "Kling 3.0 Omni 1080P",
+      "description": "1080p · 3–15 秒 · 最多 2 张图 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.5,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "minimax-h3@768p",
+      "name": "MiniMax H3 768P",
+      "shortName": "H3 768P",
+      "description": "768P · 4–15 秒 · 首尾帧 / 9 张参考图 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.15,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "minimax-h3@1080p",
+      "name": "MiniMax H3 高清 1080P",
+      "shortName": "H3 高清 1080P",
+      "description": "1080P / 2K · 4–15 秒 · 6 张参考图 · 不支持首尾帧",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.2,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "minimax-h3@2k",
+      "name": "MiniMax H3 高清 2K",
+      "shortName": "H3 高清 2K",
+      "description": "1080P / 2K · 4–15 秒 · 6 张参考图 · 不支持首尾帧",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.25,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "minimax-h3-evo@480p",
+      "name": "MiniMax H3 EVO 长视频 480P",
+      "shortName": "H3 EVO 480P",
+      "description": "480P–2K · 3–30 秒 · 9 张参考图 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.12,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "minimax-h3-evo@608p",
+      "name": "MiniMax H3 EVO 长视频 608P",
+      "shortName": "H3 EVO 608P",
+      "description": "480P–2K · 3–30 秒 · 9 张参考图 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.14,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "minimax-h3-evo@768p",
+      "name": "MiniMax H3 EVO 长视频 768P",
+      "shortName": "H3 EVO 768P",
+      "description": "480P–2K · 3–30 秒 · 9 张参考图 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.18,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "minimax-h3-evo@1080p",
+      "name": "MiniMax H3 EVO 长视频 1080P",
+      "shortName": "H3 EVO 1080P",
+      "description": "480P–2K · 3–30 秒 · 9 张参考图 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.3,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "minimax-h3-evo@2k",
+      "name": "MiniMax H3 EVO 长视频 2K",
+      "shortName": "H3 EVO 2K",
+      "description": "480P–2K · 3–30 秒 · 9 张参考图 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.36,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "magi-2@1080p",
+      "name": "MAGI-2 1080P",
+      "shortName": "MAGI-2 1080P",
+      "description": "1080p · 4–30 秒 · 10 图 / 5 视频 / 5 音频 · 不支持首尾帧",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.8,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "grok-imagine-video-1.5@480p",
+      "name": "Grok Imagine Video 1.5 480P",
+      "shortName": "Grok 1.5 480P",
+      "description": "480p–1080p · 3–15 秒 · 用参考图或尾帧时最高 720p",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.12,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "grok-imagine-video-1.5@720p",
+      "name": "Grok Imagine Video 1.5 720P",
+      "shortName": "Grok 1.5 720P",
+      "description": "480p–1080p · 3–15 秒 · 用参考图或尾帧时最高 720p",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.24,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "grok-imagine-video-1.5@1080p",
+      "name": "Grok Imagine Video 1.5 1080P",
+      "shortName": "Grok 1.5 1080P",
+      "description": "480p–1080p · 3–15 秒 · 用参考图或尾帧时最高 720p",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.33,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "grok-imagine-video@480p",
+      "name": "Grok Imagine Video 480P",
+      "shortName": "Grok 480P",
+      "description": "480p / 720p · 3–15 秒 · 只支持首帧 · 用参考图最长 10 秒",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.15,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "grok-imagine-video@720p",
+      "name": "Grok Imagine Video 720P",
+      "shortName": "Grok 720P",
+      "description": "480p / 720p · 3–15 秒 · 只支持首帧 · 用参考图最长 10 秒",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.15,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "gemini-omni-flash-1.2@720p",
+      "name": "Gemini Omni Flash 1.2 720P",
+      "shortName": "Omni 1.2 720P",
+      "description": "720p / 1080p · 3–15 秒 · 只支持首帧 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.2,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "gemini-omni-flash-1.2@1080p",
+      "name": "Gemini Omni Flash 1.2 1080P",
+      "shortName": "Omni 1.2 1080P",
+      "description": "720p / 1080p · 3–15 秒 · 只支持首帧 · 自带声音",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.25,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "wan3.0-video@480p",
+      "name": "通义万相 Wan 3.0 480P",
+      "shortName": "Wan 3.0 480P",
+      "description": "480P–1080P · 2–30 秒 · 10 图 / 5 视频 / 5 音频",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.35,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "wan3.0-video@720p",
+      "name": "通义万相 Wan 3.0 720P",
+      "shortName": "Wan 3.0 720P",
+      "description": "480P–1080P · 2–30 秒 · 10 图 / 5 视频 / 5 音频",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.6,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "wan3.0-video@1080p",
+      "name": "通义万相 Wan 3.0 1080P",
+      "shortName": "Wan 3.0 1080P",
+      "description": "480P–1080P · 2–30 秒 · 10 图 / 5 视频 / 5 音频",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.9,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "wan3.0-video-prime@480p",
+      "name": "通义万相 Wan 3.0 Prime 480P",
+      "shortName": "Wan 3.0 Prime 480P",
+      "description": "480P–1080P · 2–30 秒 · 高画质版",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.6,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "wan3.0-video-prime@720p",
+      "name": "通义万相 Wan 3.0 Prime 720P",
+      "shortName": "Wan 3.0 Prime 720P",
+      "description": "480P–1080P · 2–30 秒 · 高画质版",
+      "price": {
+        "unit": "per-second",
+        "amount": 0.8,
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "wan3.0-video-prime@1080p",
+      "name": "通义万相 Wan 3.0 Prime 1080P",
+      "shortName": "Wan 3.0 Prime 1080P",
+      "description": "480P–1080P · 2–30 秒 · 高画质版",
+      "price": {
+        "unit": "per-second",
+        "amount": 1.6,
+        "currency": "CNY"
+      }
+    }
+  ]
+}

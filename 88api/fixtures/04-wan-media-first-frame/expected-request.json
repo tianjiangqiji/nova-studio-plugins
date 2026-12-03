@@ -1,0 +1,18 @@
+{
+  "model": "wan3.0-video@1080p",
+  "method": "POST",
+  "url": "https://upstream.test/v1/videos",
+  "body": {
+    "model": "wan3.0-video",
+    "prompt": "花朵在微风中缓缓绽放",
+    "seconds": 5,
+    "resolution": "1080P",
+    "ratio": "adaptive",
+    "media": [
+      {
+        "type": "first_frame",
+        "url": "https://host.test/api/nova/plugin-media/flower.png"
+      }
+    ]
+  }
+}

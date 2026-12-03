@@ -1,0 +1,17 @@
+{
+  "facets": {
+    "tier": "wan3.0",
+    "resolution": "1080p"
+  },
+  "fields": {
+    "mode": "first-last-frame",
+    "aspectRatio": "adaptive",
+    "seconds": 5,
+    "prompt": "花朵在微风中缓缓绽放"
+  },
+  "media": {
+    "firstFrame": [
+      "https://host.test/api/nova/plugin-media/flower.png"
+    ]
+  }
+}

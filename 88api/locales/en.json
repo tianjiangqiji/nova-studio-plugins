@@ -1,0 +1,90 @@
+{
+  "name": "88API",
+  "description": "All-in-one LLM API gateway: GPT / Claude / Gemini / Grok plus leading image and video models with a single key",
+  "credential": {
+    "label": "88API Key"
+  },
+  "sponsor": {
+    "badge": "Sponsor",
+    "summary": "88API is a unified gateway compatible with the native OpenAI, Anthropic and Google Gemini protocols. It covers text models such as GPT-6.2, Claude Opus / Sonnet 5.5, Gemini 4, Grok, DeepSeek, Qwen, Kimi and GLM, plus image models including GPT Image 2.6, Gemini Nano Banana 2.1, Grok Imagine 2.0 and Seedream 5.5. Video covers Seedance 2.0 / 2.5, Kling 3.0 / 4.0, MiniMax H3 / H3 EVO, MAGI-2, Grok Imagine Video, Gemini Omni and Wan 3.0.",
+    "highlights": [
+      "Native multi-protocol: OpenAI Responses / Chat Completions, Anthropic Messages and Gemini generateContent all work directly",
+      "Image presets include GPT Image 2 ~ 2.6, Gemini 3 Pro Image / Nano Banana 2.1 (up to 4K) and Grok Imagine 2.0",
+      "The video plugin ships 17 video models with text-to-video, first/last frame and image / video / audio references, up to 30 s and 4K",
+      "Pay as you go; create tokens per model group in the console — use a token in the video group for video"
+    ],
+    "perks": {
+      "title": "Get an API Key",
+      "description": "Sign up for 88API, create an API key on the Tokens page, choose the group that contains the models you need (or the auto group), and paste it here"
+    },
+    "links": {
+      "注册 / 获取 Key": "Sign Up / Get Key",
+      "模型与价格": "Models & Pricing",
+      "接入文档": "Documentation"
+    }
+  },
+  "uiSchema": {
+    "modelSelector": {
+      "label": "Model & Tier",
+      "familyLabel": "88API Video",
+      "facets": {
+        "tier": {
+          "label": "Model"
+        },
+        "resolution": {
+          "label": "Resolution"
+        }
+      }
+    },
+    "fields": {
+      "mode": {
+        "label": "Mode",
+        "options": {
+          "multi-reference": {
+            "label": "Text / Reference",
+            "description": "Prompt only for text-to-video, or add reference images / videos / audios"
+          },
+          "first-last-frame": {
+            "label": "First / Last Frame",
+            "description": "Set a first frame (last frame optional) to generate a transition"
+          }
+        }
+      },
+      "aspectRatio": {
+        "label": "Aspect Ratio"
+      },
+      "seconds": {
+        "label": "Duration",
+        "suffix": "s"
+      },
+      "firstFrame": {
+        "label": "First Frame",
+        "hint": "Opening shot"
+      },
+      "lastFrame": {
+        "label": "Last Frame",
+        "hint": "Closing shot · optional"
+      },
+      "multiImage": {
+        "label": "Reference Images",
+        "hint": "Optional. Images are passed to 88API as public URLs."
+      },
+      "multiVideo": {
+        "label": "Reference Videos"
+      },
+      "multiAudio": {
+        "label": "Reference Audio",
+        "hint": "Reference audio needs a reference image or video as well"
+      },
+      "prompt": {
+        "label": "Prompt",
+        "placeholder": "Describe the scene, camera motion and sound…",
+        "presets": [
+          "Cinematic camera movement, fine detail",
+          "Slow push-in",
+          "Vertical short-video style"
+        ]
+      }
+    }
+  }
+}

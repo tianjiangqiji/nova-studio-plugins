@@ -1,0 +1,20 @@
+{
+  "facets": {
+    "tier": "magi-2",
+    "resolution": "1080p"
+  },
+  "fields": {
+    "mode": "multi-reference",
+    "aspectRatio": "4:3",
+    "seconds": 8,
+    "prompt": "老电影质感的城市街景"
+  },
+  "media": {
+    "multiImage": [
+      "https://host.test/api/nova/plugin-media/city.jpg"
+    ],
+    "multiVideo": [
+      "https://host.test/api/nova/plugin-media/ref.mp4"
+    ]
+  }
+}

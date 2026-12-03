@@ -1,0 +1,1038 @@
+{
+  "apiVersion": 1,
+  "priceQuantityField": "seconds",
+  "layout": {
+    "toolbar": [
+      "$model",
+      "mode",
+      "$resolution",
+      "aspectRatio",
+      "seconds"
+    ],
+    "body": [
+      "firstFrame",
+      "lastFrame",
+      "multiImage",
+      "multiVideo",
+      "multiAudio",
+      "prompt"
+    ]
+  },
+  "modelSelector": {
+    "label": "模型与档位",
+    "familyLabel": "88API 视频",
+    "familyDescription": "Seedance · 可灵 · MiniMax H3 · MAGI · Grok · Gemini Omni · 万相",
+    "facets": [
+      {
+        "key": "tier",
+        "label": "模型",
+        "icon": "sparkles",
+        "control": "list"
+      },
+      {
+        "key": "resolution",
+        "label": "分辨率",
+        "icon": "maximize",
+        "control": "list",
+        "hideWhenSingle": true
+      }
+    ],
+    "facetOptions": {
+      "tier": [
+        {
+          "value": "sd2.5",
+          "label": "SD 2.5",
+          "fullLabel": "Seedance 2.5",
+          "description": "480p–4K · 4–30 秒 · 30 图 / 10 视频 / 10 音频 · 按 token 计费"
+        },
+        {
+          "value": "sd2.5-flash",
+          "label": "SD 2.5 Flash",
+          "fullLabel": "Seedance 2.5 Flash",
+          "description": "480p / 720p · 4–30 秒 · 10 图 / 5 视频 / 5 音频 · 按 token 计费"
+        },
+        {
+          "value": "sd2.0",
+          "label": "SD 2.0",
+          "fullLabel": "Seedance 2.0",
+          "description": "480p–4K · 4–15 秒 · 9 图 / 3 视频 / 3 音频 · 按 token 计费"
+        },
+        {
+          "value": "sd2.0-fast",
+          "label": "SD 2.0 Fast",
+          "fullLabel": "Seedance 2.0 Fast",
+          "description": "480p / 720p · 4–15 秒 · 极速版 · 按 token 计费"
+        },
+        {
+          "value": "sd2.0-mini",
+          "label": "SD 2.0 Mini",
+          "fullLabel": "Seedance 2.0 Mini",
+          "description": "480p / 720p · 4–15 秒 · 轻量版 · 按 token 计费"
+        },
+        {
+          "value": "kling-4.0",
+          "label": "Kling 4.0",
+          "fullLabel": "可灵 Kling 4.0",
+          "description": "720p / 1080p · 3–30 秒 · 10 图 / 5 视频 · 自带声音"
+        },
+        {
+          "value": "kling-4.0-flash",
+          "label": "Kling 4.0 Flash",
+          "fullLabel": "可灵 Kling 4.0 Flash",
+          "description": "720p · 3–20 秒 · 只支持首帧 · 自带声音"
+        },
+        {
+          "value": "kling-3.0",
+          "label": "Kling 3.0",
+          "fullLabel": "可灵 Kling 3.0",
+          "description": "720p / 1080p · 3–15 秒 · 最多 2 张图 · 自带声音"
+        },
+        {
+          "value": "kling-3.0-omni",
+          "label": "Kling 3.0 Omni",
+          "fullLabel": "可灵 Kling 3.0 Omni",
+          "description": "1080p · 3–15 秒 · 最多 2 张图 · 自带声音"
+        },
+        {
+          "value": "h3",
+          "label": "H3",
+          "fullLabel": "MiniMax H3",
+          "description": "768P · 4–15 秒 · 首尾帧 / 9 张参考图 · 自带声音"
+        },
+        {
+          "value": "h3-hd",
+          "label": "H3 高清",
+          "fullLabel": "MiniMax H3 高清",
+          "description": "1080P / 2K · 4–15 秒 · 6 张参考图 · 不支持首尾帧"
+        },
+        {
+          "value": "h3-evo",
+          "label": "H3 EVO",
+          "fullLabel": "MiniMax H3 EVO 长视频",
+          "description": "480P–2K · 3–30 秒 · 9 张参考图 · 自带声音"
+        },
+        {
+          "value": "magi-2",
+          "label": "MAGI-2",
+          "fullLabel": "MAGI-2",
+          "description": "1080p · 4–30 秒 · 10 图 / 5 视频 / 5 音频 · 不支持首尾帧"
+        },
+        {
+          "value": "grok-1.5",
+          "label": "Grok 1.5",
+          "fullLabel": "Grok Imagine Video 1.5",
+          "description": "480p–1080p · 3–15 秒 · 用参考图或尾帧时最高 720p"
+        },
+        {
+          "value": "grok",
+          "label": "Grok",
+          "fullLabel": "Grok Imagine Video",
+          "description": "480p / 720p · 3–15 秒 · 只支持首帧 · 用参考图最长 10 秒"
+        },
+        {
+          "value": "omni-1.2",
+          "label": "Omni 1.2",
+          "fullLabel": "Gemini Omni Flash 1.2",
+          "description": "720p / 1080p · 3–15 秒 · 只支持首帧 · 自带声音"
+        },
+        {
+          "value": "wan3.0",
+          "label": "Wan 3.0",
+          "fullLabel": "通义万相 Wan 3.0",
+          "description": "480P–1080P · 2–30 秒 · 10 图 / 5 视频 / 5 音频"
+        },
+        {
+          "value": "wan3.0-prime",
+          "label": "Wan 3.0 Prime",
+          "fullLabel": "通义万相 Wan 3.0 Prime",
+          "description": "480P–1080P · 2–30 秒 · 高画质版"
+        }
+      ],
+      "resolution": [
+        {
+          "value": "480p",
+          "label": "480P"
+        },
+        {
+          "value": "608p",
+          "label": "608P"
+        },
+        {
+          "value": "720p",
+          "label": "720P"
+        },
+        {
+          "value": "768p",
+          "label": "768P"
+        },
+        {
+          "value": "1080p",
+          "label": "1080P"
+        },
+        {
+          "value": "2k",
+          "label": "2K"
+        },
+        {
+          "value": "4k",
+          "label": "4K"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "model": "doubao-seedance-2.5@480p",
+        "tier": "sd2.5",
+        "resolution": "480p"
+      },
+      {
+        "model": "doubao-seedance-2.5@720p",
+        "tier": "sd2.5",
+        "resolution": "720p"
+      },
+      {
+        "model": "doubao-seedance-2.5@1080p",
+        "tier": "sd2.5",
+        "resolution": "1080p"
+      },
+      {
+        "model": "doubao-seedance-2.5@4k",
+        "tier": "sd2.5",
+        "resolution": "4k"
+      },
+      {
+        "model": "doubao-seedance-2.5-flash@480p",
+        "tier": "sd2.5-flash",
+        "resolution": "480p"
+      },
+      {
+        "model": "doubao-seedance-2.5-flash@720p",
+        "tier": "sd2.5-flash",
+        "resolution": "720p"
+      },
+      {
+        "model": "doubao-seedance-2.0@480p",
+        "tier": "sd2.0",
+        "resolution": "480p"
+      },
+      {
+        "model": "doubao-seedance-2.0@720p",
+        "tier": "sd2.0",
+        "resolution": "720p"
+      },
+      {
+        "model": "doubao-seedance-2.0@1080p",
+        "tier": "sd2.0",
+        "resolution": "1080p"
+      },
+      {
+        "model": "doubao-seedance-2.0@4k",
+        "tier": "sd2.0",
+        "resolution": "4k"
+      },
+      {
+        "model": "doubao-seedance-2.0-fast@480p",
+        "tier": "sd2.0-fast",
+        "resolution": "480p"
+      },
+      {
+        "model": "doubao-seedance-2.0-fast@720p",
+        "tier": "sd2.0-fast",
+        "resolution": "720p"
+      },
+      {
+        "model": "doubao-seedance-2.0-mini@480p",
+        "tier": "sd2.0-mini",
+        "resolution": "480p"
+      },
+      {
+        "model": "doubao-seedance-2.0-mini@720p",
+        "tier": "sd2.0-mini",
+        "resolution": "720p"
+      },
+      {
+        "model": "kling-4.0@720p",
+        "tier": "kling-4.0",
+        "resolution": "720p"
+      },
+      {
+        "model": "kling-4.0@1080p",
+        "tier": "kling-4.0",
+        "resolution": "1080p"
+      },
+      {
+        "model": "kling-4.0-flash@720p",
+        "tier": "kling-4.0-flash",
+        "resolution": "720p"
+      },
+      {
+        "model": "kling-3.0@720p",
+        "tier": "kling-3.0",
+        "resolution": "720p"
+      },
+      {
+        "model": "kling-3.0@1080p",
+        "tier": "kling-3.0",
+        "resolution": "1080p"
+      },
+      {
+        "model": "kling-3.0-omni@1080p",
+        "tier": "kling-3.0-omni",
+        "resolution": "1080p"
+      },
+      {
+        "model": "minimax-h3@768p",
+        "tier": "h3",
+        "resolution": "768p"
+      },
+      {
+        "model": "minimax-h3@1080p",
+        "tier": "h3-hd",
+        "resolution": "1080p"
+      },
+      {
+        "model": "minimax-h3@2k",
+        "tier": "h3-hd",
+        "resolution": "2k"
+      },
+      {
+        "model": "minimax-h3-evo@480p",
+        "tier": "h3-evo",
+        "resolution": "480p"
+      },
+      {
+        "model": "minimax-h3-evo@608p",
+        "tier": "h3-evo",
+        "resolution": "608p"
+      },
+      {
+        "model": "minimax-h3-evo@768p",
+        "tier": "h3-evo",
+        "resolution": "768p"
+      },
+      {
+        "model": "minimax-h3-evo@1080p",
+        "tier": "h3-evo",
+        "resolution": "1080p"
+      },
+      {
+        "model": "minimax-h3-evo@2k",
+        "tier": "h3-evo",
+        "resolution": "2k"
+      },
+      {
+        "model": "magi-2@1080p",
+        "tier": "magi-2",
+        "resolution": "1080p"
+      },
+      {
+        "model": "grok-imagine-video-1.5@480p",
+        "tier": "grok-1.5",
+        "resolution": "480p"
+      },
+      {
+        "model": "grok-imagine-video-1.5@720p",
+        "tier": "grok-1.5",
+        "resolution": "720p"
+      },
+      {
+        "model": "grok-imagine-video-1.5@1080p",
+        "tier": "grok-1.5",
+        "resolution": "1080p"
+      },
+      {
+        "model": "grok-imagine-video@480p",
+        "tier": "grok",
+        "resolution": "480p"
+      },
+      {
+        "model": "grok-imagine-video@720p",
+        "tier": "grok",
+        "resolution": "720p"
+      },
+      {
+        "model": "gemini-omni-flash-1.2@720p",
+        "tier": "omni-1.2",
+        "resolution": "720p"
+      },
+      {
+        "model": "gemini-omni-flash-1.2@1080p",
+        "tier": "omni-1.2",
+        "resolution": "1080p"
+      },
+      {
+        "model": "wan3.0-video@480p",
+        "tier": "wan3.0",
+        "resolution": "480p"
+      },
+      {
+        "model": "wan3.0-video@720p",
+        "tier": "wan3.0",
+        "resolution": "720p"
+      },
+      {
+        "model": "wan3.0-video@1080p",
+        "tier": "wan3.0",
+        "resolution": "1080p"
+      },
+      {
+        "model": "wan3.0-video-prime@480p",
+        "tier": "wan3.0-prime",
+        "resolution": "480p"
+      },
+      {
+        "model": "wan3.0-video-prime@720p",
+        "tier": "wan3.0-prime",
+        "resolution": "720p"
+      },
+      {
+        "model": "wan3.0-video-prime@1080p",
+        "tier": "wan3.0-prime",
+        "resolution": "1080p"
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": "生成模式",
+      "icon": "layers",
+      "default": "multi-reference",
+      "hideWhenSingle": true,
+      "options": [
+        {
+          "value": "multi-reference",
+          "label": "文生 / 参考生成",
+          "description": "只写提示词即文生视频；也可加参考图片 / 视频 / 音频"
+        },
+        {
+          "value": "first-last-frame",
+          "label": "首尾帧",
+          "description": "指定首帧（尾帧可选），生成过渡视频",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "h3-evo",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "aspectRatio",
+      "type": "select-grid",
+      "label": "画面比例",
+      "icon": "ratio",
+      "columns": 2,
+      "default": "16:9",
+      "options": [
+        {
+          "value": "16:9",
+          "label": "16:9",
+          "description": "横屏",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "h3-hd",
+              "h3-evo",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": "9:16",
+          "label": "9:16",
+          "description": "竖屏",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "h3-hd",
+              "h3-evo",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": "1:1",
+          "label": "1:1",
+          "description": "方形",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": "4:3",
+          "label": "4:3",
+          "description": "传统画幅",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "h3",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": "3:4",
+          "label": "3:4",
+          "description": "竖向画幅",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "h3",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": "21:9",
+          "label": "21:9",
+          "description": "超宽屏",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "h3",
+              "magi-2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": "adaptive",
+          "label": "自适应",
+          "description": "跟随素材",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "seconds",
+      "type": "select-grid",
+      "label": "视频时长",
+      "icon": "clock",
+      "columns": 4,
+      "suffix": "秒",
+      "default": 5,
+      "options": [
+        {
+          "value": 3,
+          "label": "3",
+          "availableWhen": {
+            "tier": [
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3-evo",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "label": "4",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "h3-hd",
+              "h3-evo",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": 5,
+          "label": "5",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "h3-hd",
+              "h3-evo",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": 6,
+          "label": "6",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "h3-hd",
+              "h3-evo",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": 8,
+          "label": "8",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "h3-hd",
+              "h3-evo",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": 10,
+          "label": "10",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "h3-hd",
+              "h3-evo",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": 12,
+          "label": "12",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "h3-hd",
+              "h3-evo",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": 15,
+          "label": "15",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "sd2.0",
+              "sd2.0-fast",
+              "sd2.0-mini",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "kling-3.0",
+              "kling-3.0-omni",
+              "h3",
+              "h3-hd",
+              "h3-evo",
+              "magi-2",
+              "grok-1.5",
+              "grok",
+              "omni-1.2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": 20,
+          "label": "20",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "kling-4.0",
+              "kling-4.0-flash",
+              "h3-evo",
+              "magi-2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": 25,
+          "label": "25",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "kling-4.0",
+              "h3-evo",
+              "magi-2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        },
+        {
+          "value": 30,
+          "label": "30",
+          "availableWhen": {
+            "tier": [
+              "sd2.5",
+              "sd2.5-flash",
+              "kling-4.0",
+              "h3-evo",
+              "magi-2",
+              "wan3.0",
+              "wan3.0-prime"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "firstFrame",
+      "type": "media",
+      "kind": "images",
+      "style": "frame",
+      "label": "首帧",
+      "hint": "起始画面",
+      "required": true,
+      "showIf": {
+        "mode": [
+          "first-last-frame"
+        ]
+      },
+      "maxCount": {
+        "byFacet": "tier",
+        "values": {
+          "sd2.5": 1,
+          "sd2.5-flash": 1,
+          "sd2.0": 1,
+          "sd2.0-fast": 1,
+          "sd2.0-mini": 1,
+          "kling-4.0": 1,
+          "kling-4.0-flash": 1,
+          "kling-3.0": 1,
+          "kling-3.0-omni": 1,
+          "h3": 1,
+          "h3-evo": 1,
+          "grok-1.5": 1,
+          "grok": 1,
+          "omni-1.2": 1,
+          "wan3.0": 1,
+          "wan3.0-prime": 1
+        },
+        "default": 0
+      }
+    },
+    {
+      "key": "lastFrame",
+      "type": "media",
+      "kind": "images",
+      "style": "frame",
+      "label": "尾帧",
+      "hint": "结束画面 · 可选",
+      "showIf": {
+        "mode": [
+          "first-last-frame"
+        ]
+      },
+      "maxCount": {
+        "byFacet": "tier",
+        "values": {
+          "sd2.5": 1,
+          "sd2.5-flash": 1,
+          "sd2.0": 1,
+          "sd2.0-fast": 1,
+          "sd2.0-mini": 1,
+          "kling-4.0": 1,
+          "kling-3.0": 1,
+          "kling-3.0-omni": 1,
+          "h3": 1,
+          "h3-evo": 1,
+          "grok-1.5": 1,
+          "wan3.0": 1,
+          "wan3.0-prime": 1
+        },
+        "default": 0
+      }
+    },
+    {
+      "key": "multiImage",
+      "type": "media",
+      "kind": "images",
+      "style": "thumbnail",
+      "label": "参考图片",
+      "hint": "可选，用参考图约束人物、风格与画面。图片会以公网链接交给 88API 下载。",
+      "showIf": {
+        "mode": [
+          "multi-reference"
+        ]
+      },
+      "maxCount": {
+        "byFacet": "tier",
+        "values": {
+          "sd2.5": 30,
+          "sd2.5-flash": 10,
+          "sd2.0": 9,
+          "sd2.0-fast": 9,
+          "sd2.0-mini": 9,
+          "kling-4.0": 10,
+          "kling-4.0-flash": 10,
+          "kling-3.0": 2,
+          "kling-3.0-omni": 2,
+          "h3": 9,
+          "h3-hd": 6,
+          "h3-evo": 9,
+          "magi-2": 10,
+          "grok-1.5": 14,
+          "grok": 14,
+          "omni-1.2": 10,
+          "wan3.0": 10,
+          "wan3.0-prime": 10
+        },
+        "default": 0
+      }
+    },
+    {
+      "key": "multiVideo",
+      "type": "media",
+      "kind": "videos",
+      "style": "chip",
+      "label": "参考视频",
+      "accent": "blue",
+      "showIf": {
+        "mode": [
+          "multi-reference"
+        ]
+      },
+      "maxCount": {
+        "byFacet": "tier",
+        "values": {
+          "sd2.5": 10,
+          "sd2.5-flash": 5,
+          "sd2.0": 3,
+          "sd2.0-fast": 3,
+          "sd2.0-mini": 3,
+          "kling-4.0": 5,
+          "kling-4.0-flash": 5,
+          "magi-2": 5,
+          "wan3.0": 5,
+          "wan3.0-prime": 5
+        },
+        "default": 0
+      }
+    },
+    {
+      "key": "multiAudio",
+      "type": "media",
+      "kind": "audios",
+      "style": "chip",
+      "label": "参考音频",
+      "accent": "emerald",
+      "hint": "参考音频需要同时提供参考图片或视频",
+      "showIf": {
+        "mode": [
+          "multi-reference"
+        ]
+      },
+      "maxCount": {
+        "byFacet": "tier",
+        "values": {
+          "sd2.5": 10,
+          "sd2.5-flash": 5,
+          "sd2.0": 3,
+          "sd2.0-fast": 3,
+          "sd2.0-mini": 3,
+          "h3": 3,
+          "h3-hd": 3,
+          "h3-evo": 3,
+          "magi-2": 5,
+          "wan3.0": 5,
+          "wan3.0-prime": 5
+        },
+        "default": 0
+      }
+    },
+    {
+      "key": "prompt",
+      "type": "textarea",
+      "label": "提示词描述",
+      "icon": "clapperboard",
+      "required": true,
+      "maxLength": 5000,
+      "rows": 9,
+      "placeholder": "描述你想生成的画面、镜头运动和声音…",
+      "presets": [
+        "电影感运镜，画面细腻",
+        "镜头缓慢推进",
+        "竖屏短视频风格"
+      ]
+    }
+  ]
+}

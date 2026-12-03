@@ -40,6 +40,7 @@ my-plugin/
 | [`sora/`](sora/) | Two-File Driver | **OpenAI Sora production plugin**. Clean JS driver with full fixtures. |
 | [`ccode/`](ccode/) | Two-File Driver | **Official built-in pack** (text + image + video). Ships inside the Nova Studio Docker image. |
 | [`orcarouter/`](orcarouter/) | Single-File Provider | **Official built-in sponsor pack** (text + image). Ships inside the Nova Studio Docker image. |
+| [`88api/`](88api/) | Minimal Two-File | **Sponsor pack** (text + image + video): 88API gateway with GPT / Claude / Gemini / Grok, GPT Image / Nano Banana / Grok Imagine, and 17 video models (Seedance, Kling, MiniMax H3, MAGI-2, Grok, Gemini Omni, Wan). |
 | [`_example-video/`](_example-video/) | Declarative | Classic 3-JSON declarative template. |
 
 > Directories prefixed with `_` are automatically ignored by the host during scanning.
