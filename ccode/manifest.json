@@ -21,6 +21,7 @@
     "hosts": ["api.ccode.vip", "pro.ccode.vip"]
   },
   "sponsor": {
+    "priority": 0,
     "badge": "Nova自营",
     "summary": "站点自营，高性价比中转站。统一平台支持文本（GPT-6.2 / Gemini 3.8 / DeepSeek / Claude）、图像（GPT-Image 2~2.6 / Gemini Nano Banana 2.1 / Grok Imagine 2.0）以及 Seedance 2 / 2.5 / MiniMax H3 视频生成。",
     "highlights": [
