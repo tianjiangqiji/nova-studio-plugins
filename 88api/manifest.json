@@ -21,7 +21,7 @@
   },
   "sponsor": {
     "badge": "赞助商",
-    "summary": "88API 是兼容 OpenAI、Anthropic、Google Gemini 原生协议的统一网关，覆盖 GPT-6.2、Claude Opus / Sonnet 5.5、Gemini 3.8 / 4、Grok、DeepSeek、Qwen、Kimi、GLM 等文本模型，以及 GPT Image 2.6、Gemini Nano Banana 2.1、Grok Imagine 2.0、Seedream 5.5 等生图模型。",
+    "summary": "88API 是兼容 OpenAI、Anthropic、Google Gemini 原生协议的统一网关，覆盖 GPT-6.2、Claude Opus / Sonnet 5.5、Gemini 4、Grok、DeepSeek、Qwen、Kimi、GLM 等文本模型，以及 GPT Image 2.6、Gemini Nano Banana 2.1、Grok Imagine 2.0、Seedream 5.5 等生图模型。",
     "highlights": [
       "原生多协议：OpenAI Responses / Chat Completions、Anthropic Messages、Gemini generateContent 都能直接用",
       "生图预设涵盖 GPT Image 2 ~ 2.6、Gemini 3 Pro Image / Nano Banana 2.1（最高 4K）与 Grok Imagine 2.0",
@@ -46,7 +46,8 @@
       { "modelId": "gpt-6.2-sol", "name": "GPT-6.2 Sol", "uses": ["text"], "textProtocol": "openai-responses" },
       { "modelId": "claude-opus-5-5", "name": "Claude Opus 5.5", "uses": ["text"], "textProtocol": "anthropic-messages" },
       { "modelId": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5", "uses": ["text"], "textProtocol": "anthropic-messages" },
-      { "modelId": "gemini-3.8-flash", "name": "Gemini 3.8 Flash", "uses": ["text"], "textProtocol": "google-gemini" },
+      { "modelId": "gemini-4-neon", "name": "Gemini 4 Neon", "uses": ["text"], "textProtocol": "google-gemini" },
+      { "modelId": "gemini-4-hydrogen", "name": "Gemini 4 Hydrogen", "uses": ["text"], "textProtocol": "google-gemini" },
       { "modelId": "grok-4.7", "name": "Grok 4.7", "uses": ["text"], "textProtocol": "openai-chat-completions" },
       { "modelId": "deepseek-v4.1-flash", "name": "DeepSeek V4.1 Flash", "uses": ["text"], "textProtocol": "openai-chat-completions" },
       { "modelId": "qwen3.8-max", "name": "Qwen 3.8 Max", "uses": ["text"], "textProtocol": "openai-chat-completions" },
