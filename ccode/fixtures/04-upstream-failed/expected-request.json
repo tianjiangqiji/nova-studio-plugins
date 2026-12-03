@@ -1,0 +1,11 @@
+{
+  "model": "seedance-2-pro-4k",
+  "method": "POST",
+  "url": "https://upstream.test/v1/videos",
+  "body": {
+    "model": "seedance-2-pro-4k",
+    "prompt": "测试失败情况",
+    "seconds": "5",
+    "aspect_ratio": "16:9"
+  }
+}

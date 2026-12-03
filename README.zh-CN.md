@@ -38,6 +38,8 @@ my-plugin/
 | [`_template-provider/`](_template-provider/) | 单文件供应商 | **内置/赞助商文本+图像模板**。仅含一个 `manifest.json`，含预设模型与 `modelRules` 示例。 |
 | [`_template-video/`](_template-video/) | 极简双文件 | **官方推荐视频模板**。基于 JS 纯函数驱动，自动推导 UI，复制它开始开发。 |
 | [`sora/`](sora/) | 极简双文件 | **OpenAI Sora 实战插件**。标准 JS 驱动，包含完整 fixtures。 |
+| [`ccode/`](ccode/) | 极简双文件 | **官方内置插件包**（文本 + 图像 + 视频三合一），随 Nova Studio Docker 镜像分发。 |
+| [`orcarouter/`](orcarouter/) | 单文件供应商 | **官方内置赞助商包**（文本 + 图像），随 Nova Studio Docker 镜像分发。 |
 | [`_example-video/`](_example-video/) | 三 JSON 声明式 | 经典声明式模板（兼容原有规范）。 |
 
 > 以 `_` 开头的目录在宿主扫描时会自动跳过，因此可以将整个仓库直接克隆到 `backend/plugins/` 下。

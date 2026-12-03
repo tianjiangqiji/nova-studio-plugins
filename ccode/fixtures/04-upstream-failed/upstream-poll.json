@@ -1,0 +1,5 @@
+{
+  "id": "sd2-err-001",
+  "status": "failed",
+  "fail_reason": "内容触发上游安全拦截"
+}

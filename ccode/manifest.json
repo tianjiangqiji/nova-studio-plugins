@@ -1,0 +1,396 @@
+{
+  "apiVersion": 1,
+  "id": "ccode",
+  "name": "Ccode API",
+  "version": "1.0.0",
+  "kind": "provider",
+  "capabilities": ["text", "image", "video"],
+  "mode": "script",
+  "description": "站点自营，高性价比中转站",
+  "author": "Ccode",
+  "homepage": "https://api.ccode.vip",
+  "outputs": ["text", "image", "video"],
+  "credential": {
+    "source": "client",
+    "label": "视频 API Key",
+    "defaultBaseUrl": "https://api.ccode.vip",
+    "baseUrlEditable": false,
+    "helpUrl": "https://api.ccode.vip/console/token"
+  },
+  "permissions": {
+    "hosts": ["api.ccode.vip", "pro.ccode.vip"]
+  },
+  "sponsor": {
+    "badge": "Nova自营",
+    "summary": "站点自营，高性价比中转站。统一平台支持文本（GPT-6.2 / Gemini 3.8 / DeepSeek / Claude）、图像（GPT-Image 2~2.6 / Gemini Nano Banana 2.1 / Grok Imagine 2.0）以及 Seedance 2 / 2.5 / MiniMax H3 视频生成。",
+    "highlights": [
+      "多协议兼容：支持 OpenAI、Google Gemini、Anthropic、Grok",
+      "图像预设涵盖 GPT-Image 2.6、Gemini Nano Banana 2.1 与 Grok Imagine 2.0（最高 5 图参考）",
+      "视频内置 Seedance 2.5（最高 30 秒 / 30 图参考）、Seedance 2 与 MiniMax H3 全系列"
+    ],
+    "perks": {
+      "title": "控制台令牌",
+      "description": "登录 Ccode API 控制台创建令牌后，可在「模型配置」用于对话/出图，并在「插件」配置视频密钥",
+      "url": "https://api.ccode.vip/console/token"
+    },
+    "links": [
+      { "label": "Ccode 控制台", "url": "https://api.ccode.vip" },
+      { "label": "API 令牌", "url": "https://api.ccode.vip/console/token" }
+    ]
+  },
+  "provider": {
+    "defaultKind": "openai-compatible",
+    "listProtocol": "openai",
+    "presetModels": [
+      {
+        "modelId": "gpt-6.2-astra-c",
+        "name": "GPT-6.2 Astra",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gpt-6.2-sol-c",
+        "name": "GPT-6.2 Sol",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gemini-3.8-flash-i",
+        "name": "Gemini 3.8 Flash",
+        "uses": ["text"],
+        "textProtocol": "google-gemini"
+      },
+      {
+        "modelId": "deepseek-v4.1-flash",
+        "name": "DeepSeek V4.1 Flash",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "gpt-image-2",
+        "name": "GPT Image 2",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gpt-image-2-pro",
+        "name": "GPT Image 2 Pro",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gpt-image-2.6-flare-pro",
+        "name": "GPT Image 2.6 Flare Pro",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gemini-2.5-flash-image",
+        "name": "Gemini 2.5 Flash Image",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 10,
+        "maxOutputSize": "1K"
+      },
+      {
+        "modelId": "gemini-3-pro-image-preview",
+        "name": "Gemini 3 Pro Image",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "modelId": "gemini-3.1-flash-image-preview",
+        "name": "Gemini 3.1 Flash Image",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "modelId": "gemini-nano-banana-2.1",
+        "name": "Gemini Nano Banana 2.1",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "modelId": "grok-imagine-image",
+        "name": "Grok Imagine Image",
+        "uses": ["image"],
+        "imageProtocol": "grok",
+        "maxRefImages": 3,
+        "maxOutputSize": "2K"
+      },
+      {
+        "modelId": "grok-imagine-image-2.0",
+        "name": "Grok Imagine Image 2.0",
+        "uses": ["image"],
+        "imageProtocol": "grok",
+        "maxRefImages": 5,
+        "maxOutputSize": "2K"
+      }
+    ],
+    "modelRules": [
+      {
+        "match": "^(seedance-|minimax-h3-)",
+        "uses": ["video"]
+      },
+      {
+        "match": "^grok-imagine-image-2\\.0",
+        "uses": ["image"],
+        "imageProtocol": "grok",
+        "maxRefImages": 5,
+        "maxOutputSize": "2K"
+      },
+      {
+        "match": "^grok-imagine-image-lite",
+        "uses": ["image"],
+        "imageProtocol": "grok",
+        "maxRefImages": 0,
+        "maxOutputSize": "2K"
+      },
+      {
+        "match": "^grok-imagine-(image|edit)",
+        "uses": ["image"],
+        "imageProtocol": "grok",
+        "maxRefImages": 3,
+        "maxOutputSize": "2K"
+      },
+      {
+        "match": "^gpt-image",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "match": "(gemini-.*image|gemini-nano-banana|nano-banana)",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "match": "^claude-",
+        "uses": ["text"],
+        "textProtocol": "anthropic-messages"
+      },
+      {
+        "match": "^gemini-",
+        "uses": ["text"],
+        "textProtocol": "google-gemini"
+      },
+      {
+        "match": "^(gpt-|o[134]-|chatgpt)",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "match": "^deepseek",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      }
+    ]
+  },
+  "media": {
+    "images": { "maxCount": 30 },
+    "videos": { "maxCount": 10 },
+    "audios": { "maxCount": 10 }
+  },
+  "runtime": {
+    "submitTimeoutMs": 90000,
+    "pollTimeoutMs": 15000,
+    "pollIntervalMs": 12000,
+    "maxPollMs": 1800000
+  },
+  "models": [
+    {
+      "id": "seedance-2.5-pro-480p",
+      "name": "Seedance 2.5 Pro 480P",
+      "shortName": "SD2.5 Pro 480P",
+      "description": "2.5 专业版 480P · 4–30秒 · 30图/10视频/10音频",
+      "price": { "unit": "per-second", "amount": 0.672, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2.5-pro-720p",
+      "name": "Seedance 2.5 Pro 720P",
+      "shortName": "SD2.5 Pro 720P",
+      "description": "2.5 专业版 720P · 4–30秒 · 30图/10视频/10音频",
+      "price": { "unit": "per-second", "amount": 0.812, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2.5-pro-1080p",
+      "name": "Seedance 2.5 Pro 1080P",
+      "shortName": "SD2.5 Pro 1080P",
+      "description": "2.5 专业版 1080P · 4–30秒 · 30图/10视频/10音频",
+      "price": { "unit": "per-second", "amount": 1.232, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2.5-max-720p-c",
+      "name": "Seedance 2.5 Max 720P (按次)",
+      "shortName": "SD2.5 Max 720P",
+      "description": "2.5 满血不卡人脸，按次计费 · 4–30秒 · 30图/10视频/10音频",
+      "price": { "unit": "per-call", "amount": 25.2, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2.5-max-720p-900-c",
+      "name": "Seedance 2.5 Max 720P 900 (按次)",
+      "shortName": "SD2.5 Max 900 720P",
+      "description": "2.5 满血不卡人脸 900 · 固定30秒 · 支持10图",
+      "price": { "unit": "per-call", "amount": 4.9, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2.5-pro-720p-900-c",
+      "name": "Seedance 2.5 Pro 720P 900 (按次)",
+      "shortName": "SD2.5 Pro 900 720P",
+      "description": "2.5 按次特惠 · 固定30秒 · 支持30图",
+      "price": { "unit": "per-call", "amount": 4.9, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-pro-480p",
+      "name": "Seedance 2 Pro 480P",
+      "shortName": "SD2 Pro 480P",
+      "description": "专业版 480P · 4–15秒 · 9图/3视频/3音频",
+      "price": { "unit": "per-second", "amount": 0.3, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-pro-720p",
+      "name": "Seedance 2 Pro 720P",
+      "shortName": "SD2 Pro 720P",
+      "description": "专业版 720P · 4–15秒 · 9图/3视频/3音频",
+      "price": { "unit": "per-second", "amount": 0.45, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-pro-1080p",
+      "name": "Seedance 2 Pro 1080P",
+      "shortName": "SD2 Pro 1080P",
+      "description": "专业版 1080P · 4–15秒 · 9图/3视频/3音频",
+      "price": { "unit": "per-second", "amount": 1.12, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-pro-4k",
+      "name": "Seedance 2 Pro 4K",
+      "shortName": "SD2 Pro 4K",
+      "description": "专业版 4K · 4–15秒 · 9图/3视频/3音频",
+      "price": { "unit": "per-second", "amount": 2.1, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-fast-480p",
+      "name": "Seedance 2 Fast 480P",
+      "shortName": "SD2 Fast 480P",
+      "description": "极速版 480P · 5/10秒",
+      "price": { "unit": "per-second", "amount": 0.28, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-fast-720p",
+      "name": "Seedance 2 Fast 720P",
+      "shortName": "SD2 Fast 720P",
+      "description": "极速版 720P · 5/10秒",
+      "price": { "unit": "per-second", "amount": 0.42, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-mini-480p",
+      "name": "Seedance 2 Mini 480P",
+      "shortName": "SD2 Mini 480P",
+      "description": "轻量版 480P · 5/10秒",
+      "price": { "unit": "per-second", "amount": 0.14, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-mini-720p",
+      "name": "Seedance 2 Mini 720P",
+      "shortName": "SD2 Mini 720P",
+      "description": "轻量版 720P · 5/10秒",
+      "price": { "unit": "per-second", "amount": 0.252, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-max-720p-c",
+      "name": "Seedance 2 Max 720P (按次)",
+      "shortName": "SD2 Max 720P",
+      "description": "满血不卡人脸，按次计费 · 4–15秒",
+      "price": { "unit": "per-call", "amount": 11.2, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-max-720p-900-c",
+      "name": "Seedance 2 Max 720P 900 (按次)",
+      "shortName": "SD2 Max 900 720P",
+      "description": "满血不卡人脸 900 · 固定15秒 · 仅支持9图",
+      "price": { "unit": "per-call", "amount": 2.8, "currency": "CNY" }
+    },
+    {
+      "id": "seedance-2-pro-720p-900-c",
+      "name": "Seedance 2 Pro 720P 900 (按次)",
+      "shortName": "SD2 Pro 900 720P",
+      "description": "按次卡人脸 · 固定15秒 · 仅支持9图",
+      "price": { "unit": "per-call", "amount": 2.8, "currency": "CNY" }
+    },
+    {
+      "id": "minimax-h3-original-768p",
+      "name": "MiniMax H3 原版 768P",
+      "shortName": "H3 原版 768P",
+      "description": "文生视频，可使用参考素材",
+      "price": { "unit": "per-second", "amount": 0.15, "currency": "CNY" }
+    },
+    {
+      "id": "minimax-h3-original-1080p",
+      "name": "MiniMax H3 原版 1080P",
+      "shortName": "H3 原版 1080P",
+      "description": "高清文生视频，可使用参考素材",
+      "price": { "unit": "per-second", "amount": 0.2, "currency": "CNY" }
+    },
+    {
+      "id": "minimax-h3-original-cf-2k",
+      "name": "MiniMax H3 原版 2K",
+      "shortName": "H3 原版 2K",
+      "description": "2K 超清，必须提供参考图片",
+      "price": { "unit": "per-second", "amount": 0.23, "currency": "CNY" }
+    },
+    {
+      "id": "minimax-h3-original-cf-4k",
+      "name": "MiniMax H3 原版 4K",
+      "shortName": "H3 原版 4K",
+      "description": "4K 极清，必须提供参考图片",
+      "price": { "unit": "per-second", "amount": 0.29, "currency": "CNY" }
+    },
+    {
+      "id": "minimax-h3-comic-768p",
+      "name": "MiniMax H3 漫画版 768P",
+      "shortName": "H3 漫画 768P",
+      "description": "漫剧特供风格，可使用参考素材",
+      "price": { "unit": "per-second", "amount": 0.19, "currency": "CNY" }
+    },
+    {
+      "id": "minimax-h3-comic-cf-2k",
+      "name": "MiniMax H3 漫画版 2K",
+      "shortName": "H3 漫画 2K",
+      "description": "漫剧 2K 超清，必须提供参考图片",
+      "price": { "unit": "per-second", "amount": 0.27, "currency": "CNY" }
+    },
+    {
+      "id": "minimax-h3-comic-cf-4k",
+      "name": "MiniMax H3 漫画版 4K",
+      "shortName": "H3 漫画 4K",
+      "description": "漫剧 4K 极清，必须提供参考图片",
+      "price": { "unit": "per-second", "amount": 0.33, "currency": "CNY" }
+    },
+    {
+      "id": "minimax-h3-quantized-768p",
+      "name": "MiniMax H3 量化版 768P",
+      "shortName": "H3 量化 768P",
+      "description": "极速量化版，高性价比",
+      "price": { "unit": "per-second", "amount": 0.08, "currency": "CNY" }
+    }
+  ]
+}

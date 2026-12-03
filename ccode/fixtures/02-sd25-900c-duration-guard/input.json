@@ -1,0 +1,12 @@
+{
+  "facets": { "tier": "sd2.5-max-900-c", "resolution": "720P" },
+  "fields": {
+    "mode": "multi-reference",
+    "aspectRatio": "9:16",
+    "seconds": 30,
+    "prompt": "阳光穿透森林雾气的电影级长镜头"
+  },
+  "media": {
+    "multiImage": ["https://host.test/api/nova/plugin-media/forest.png"]
+  }
+}

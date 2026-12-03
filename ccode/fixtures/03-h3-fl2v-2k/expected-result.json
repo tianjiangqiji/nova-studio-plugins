@@ -1,0 +1,12 @@
+{
+  "state": "completed",
+  "progress": 100,
+  "assets": [
+    {
+      "kind": "video",
+      "url": "https://out.upstream.test/videos/h3-001.mp4",
+      "durationSec": 6,
+      "mime": "video/mp4"
+    }
+  ]
+}

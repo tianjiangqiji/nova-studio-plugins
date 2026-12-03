@@ -1,0 +1,427 @@
+{
+  "apiVersion": 1,
+  "priceQuantityField": "seconds",
+  "layout": {
+    "toolbar": [
+      "$model",
+      "mode",
+      "$resolution",
+      "aspectRatio",
+      "seconds"
+    ],
+    "body": [
+      "firstFrame",
+      "lastFrame",
+      "multiImage",
+      "multiVideo",
+      "multiAudio",
+      "prompt"
+    ]
+  },
+  "modelSelector": {
+    "label": "模型与档位",
+    "familyLabel": "Seedance 2 / 2.5 · MiniMax H3",
+    "familyDescription": "支持按秒 / 按次档位，最高 30 秒与 4K 超清",
+    "facets": [
+      {
+        "key": "tier",
+        "label": "模型档位",
+        "icon": "sparkles",
+        "control": "list"
+      },
+      {
+        "key": "resolution",
+        "label": "分辨率",
+        "icon": "maximize",
+        "control": "list",
+        "hideWhenSingle": true
+      }
+    ],
+    "facetOptions": {
+      "tier": [
+        {
+          "value": "sd2.5-pro",
+          "label": "SD2.5 Pro",
+          "fullLabel": "Seedance 2.5 Pro 旗舰",
+          "description": "480P–1080P · 4–30秒 · 30图 / 10视频 / 10音频"
+        },
+        {
+          "value": "sd2.5-max-c",
+          "label": "SD2.5 Max",
+          "fullLabel": "Seedance 2.5 Max (按次 · 不卡人脸)",
+          "description": "720P · 按次计费 · 4–30秒 · 30图 / 10视频 / 10音频"
+        },
+        {
+          "value": "sd2.5-max-900-c",
+          "label": "SD2.5 Max 900",
+          "fullLabel": "Seedance 2.5 Max 900 (按次 · 不卡人脸)",
+          "description": "720P · 固定30秒 · 支持10图 · 不支持视频/音频与首尾帧"
+        },
+        {
+          "value": "sd2.5-pro-900-c",
+          "label": "SD2.5 Pro 900",
+          "fullLabel": "Seedance 2.5 Pro 900 (按次)",
+          "description": "720P · 固定30秒 · 支持30图 · 不支持视频/音频与首尾帧"
+        },
+        {
+          "value": "sd2-pro",
+          "label": "SD2 Pro",
+          "fullLabel": "Seedance 2 Pro 旗舰",
+          "description": "480P–4K · 4–15秒 · 9图 / 3视频 / 3音频"
+        },
+        {
+          "value": "sd2-fast",
+          "label": "SD2 Fast",
+          "fullLabel": "Seedance 2 Fast 极速",
+          "description": "480P–720P · 5/10秒 · 9图 / 3视频 / 3音频"
+        },
+        {
+          "value": "sd2-mini",
+          "label": "SD2 Mini",
+          "fullLabel": "Seedance 2 Mini 轻量",
+          "description": "480P–720P · 5/10秒 · 9图 / 3视频 / 3音频"
+        },
+        {
+          "value": "sd2-max-c",
+          "label": "SD2 Max",
+          "fullLabel": "Seedance 2 Max (按次 · 不卡人脸)",
+          "description": "720P · 按次计费 · 4–15秒 · 9图 / 3视频 / 3音频"
+        },
+        {
+          "value": "sd2-max-900-c",
+          "label": "SD2 Max 900",
+          "fullLabel": "Seedance 2 Max 900 (按次 · 不卡人脸)",
+          "description": "720P · 固定15秒 · 仅支持9图"
+        },
+        {
+          "value": "sd2-pro-900-c",
+          "label": "SD2 Pro 900",
+          "fullLabel": "Seedance 2 Pro 900 (按次)",
+          "description": "720P · 固定15秒 · 仅支持9图"
+        },
+        {
+          "value": "h3-standard",
+          "label": "H3 原版",
+          "fullLabel": "MiniMax H3 原版",
+          "description": "768P–4K · 4–15秒 · 支持首尾帧与参考素材"
+        },
+        {
+          "value": "h3-comic",
+          "label": "H3 漫画",
+          "fullLabel": "MiniMax H3 漫画版",
+          "description": "漫剧风格 · 768P / 2K / 4K · 4–15秒"
+        },
+        {
+          "value": "h3-lite",
+          "label": "H3 量化",
+          "fullLabel": "MiniMax H3 量化版",
+          "description": "768P 高性价比 · 最多 4 张参考图"
+        }
+      ],
+      "resolution": [
+        { "value": "480P", "label": "480P" },
+        { "value": "720P", "label": "720P" },
+        { "value": "768P", "label": "768P" },
+        { "value": "1080P", "label": "1080P" },
+        { "value": "2K", "label": "2K" },
+        { "value": "4K", "label": "4K" }
+      ]
+    },
+    "variants": [
+      { "model": "seedance-2.5-pro-720p", "tier": "sd2.5-pro", "resolution": "720P" },
+      { "model": "seedance-2.5-pro-480p", "tier": "sd2.5-pro", "resolution": "480P" },
+      { "model": "seedance-2.5-pro-1080p", "tier": "sd2.5-pro", "resolution": "1080P" },
+      { "model": "seedance-2.5-max-720p-c", "tier": "sd2.5-max-c", "resolution": "720P" },
+      { "model": "seedance-2.5-max-720p-900-c", "tier": "sd2.5-max-900-c", "resolution": "720P" },
+      { "model": "seedance-2.5-pro-720p-900-c", "tier": "sd2.5-pro-900-c", "resolution": "720P" },
+      { "model": "seedance-2-pro-720p", "tier": "sd2-pro", "resolution": "720P" },
+      { "model": "seedance-2-pro-480p", "tier": "sd2-pro", "resolution": "480P" },
+      { "model": "seedance-2-pro-1080p", "tier": "sd2-pro", "resolution": "1080P" },
+      { "model": "seedance-2-pro-4k", "tier": "sd2-pro", "resolution": "4K" },
+      { "model": "seedance-2-fast-720p", "tier": "sd2-fast", "resolution": "720P" },
+      { "model": "seedance-2-fast-480p", "tier": "sd2-fast", "resolution": "480P" },
+      { "model": "seedance-2-mini-720p", "tier": "sd2-mini", "resolution": "720P" },
+      { "model": "seedance-2-mini-480p", "tier": "sd2-mini", "resolution": "480P" },
+      { "model": "seedance-2-max-720p-c", "tier": "sd2-max-c", "resolution": "720P" },
+      { "model": "seedance-2-max-720p-900-c", "tier": "sd2-max-900-c", "resolution": "720P" },
+      { "model": "seedance-2-pro-720p-900-c", "tier": "sd2-pro-900-c", "resolution": "720P" },
+      { "model": "minimax-h3-original-768p", "tier": "h3-standard", "resolution": "768P" },
+      { "model": "minimax-h3-original-1080p", "tier": "h3-standard", "resolution": "1080P" },
+      { "model": "minimax-h3-original-cf-2k", "tier": "h3-standard", "resolution": "2K" },
+      { "model": "minimax-h3-original-cf-4k", "tier": "h3-standard", "resolution": "4K" },
+      { "model": "minimax-h3-comic-768p", "tier": "h3-comic", "resolution": "768P" },
+      { "model": "minimax-h3-comic-cf-2k", "tier": "h3-comic", "resolution": "2K" },
+      { "model": "minimax-h3-comic-cf-4k", "tier": "h3-comic", "resolution": "4K" },
+      { "model": "minimax-h3-quantized-768p", "tier": "h3-lite", "resolution": "768P" }
+    ]
+  },
+  "fields": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": "生成模式",
+      "icon": "layers",
+      "default": "multi-reference",
+      "hideWhenSingle": true,
+      "options": [
+        {
+          "value": "multi-reference",
+          "label": "全能参考",
+          "description": "参考图片 / 视频 / 音频约束生成；不导入素材即为纯文生视频"
+        },
+        {
+          "value": "first-last-frame",
+          "label": "首尾帧 (FL2V)",
+          "description": "指定首帧与尾帧，生成过渡视频",
+          "availableWhen": {
+            "tier": [
+              "sd2.5-pro",
+              "sd2.5-max-c",
+              "sd2-pro",
+              "sd2-fast",
+              "sd2-mini",
+              "sd2-max-c",
+              "h3-standard",
+              "h3-comic"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "aspectRatio",
+      "type": "select-grid",
+      "label": "画面比例",
+      "icon": "ratio",
+      "columns": 2,
+      "default": "9:16",
+      "options": [
+        {
+          "value": "16:9",
+          "label": "16:9",
+          "description": "横屏 · 电脑/电视宽屏"
+        },
+        {
+          "value": "9:16",
+          "label": "9:16",
+          "description": "竖屏 · 手机短视频"
+        },
+        {
+          "value": "1:1",
+          "label": "1:1",
+          "description": "正方形 · 社交平台方图",
+          "availableWhen": {
+            "tier": ["sd2.5-pro", "sd2-pro", "sd2-fast", "sd2-mini", "h3-standard", "h3-comic", "h3-lite"]
+          }
+        },
+        {
+          "value": "2:3",
+          "label": "2:3",
+          "description": "经典竖向画幅",
+          "availableWhen": {
+            "tier": ["h3-standard", "h3-comic", "h3-lite"]
+          }
+        },
+        {
+          "value": "3:2",
+          "label": "3:2",
+          "description": "单反相机画幅",
+          "availableWhen": {
+            "tier": ["h3-standard", "h3-comic", "h3-lite"]
+          }
+        },
+        {
+          "value": "3:4",
+          "label": "3:4",
+          "description": "平板/社交竖屏",
+          "availableWhen": {
+            "tier": ["sd2.5-pro", "sd2-pro", "sd2-fast", "sd2-mini", "h3-standard", "h3-comic", "h3-lite"]
+          }
+        },
+        {
+          "value": "4:3",
+          "label": "4:3",
+          "description": "传统显示画幅",
+          "availableWhen": {
+            "tier": ["sd2.5-pro", "sd2-pro", "sd2-fast", "sd2-mini", "h3-standard", "h3-comic", "h3-lite"]
+          }
+        },
+        {
+          "value": "21:9",
+          "label": "21:9",
+          "description": "电影级超宽屏",
+          "availableWhen": {
+            "tier": ["sd2.5-pro", "sd2-pro", "sd2-fast", "sd2-mini", "h3-standard", "h3-comic", "h3-lite"]
+          }
+        }
+      ]
+    },
+    {
+      "key": "seconds",
+      "type": "select-grid",
+      "label": "视频时长",
+      "icon": "clock",
+      "columns": 3,
+      "suffix": "秒",
+      "default": 5,
+      "options": [
+        { "value": 4, "label": "4", "availableWhen": { "tier": ["sd2.5-pro", "sd2.5-max-c", "sd2-pro", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 5, "label": "5", "availableWhen": { "tier": ["sd2.5-pro", "sd2.5-max-c", "sd2-pro", "sd2-fast", "sd2-mini", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 6, "label": "6", "availableWhen": { "tier": ["sd2.5-pro", "sd2.5-max-c", "sd2-pro", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 7, "label": "7", "availableWhen": { "tier": ["sd2-pro", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 8, "label": "8", "availableWhen": { "tier": ["sd2.5-pro", "sd2.5-max-c", "sd2-pro", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 9, "label": "9", "availableWhen": { "tier": ["sd2-pro", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 10, "label": "10", "availableWhen": { "tier": ["sd2.5-pro", "sd2.5-max-c", "sd2-pro", "sd2-fast", "sd2-mini", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 11, "label": "11", "availableWhen": { "tier": ["sd2-pro", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 12, "label": "12", "availableWhen": { "tier": ["sd2.5-pro", "sd2.5-max-c", "sd2-pro", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 13, "label": "13", "availableWhen": { "tier": ["sd2-pro", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 14, "label": "14", "availableWhen": { "tier": ["sd2-pro", "sd2-max-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 15, "label": "15", "availableWhen": { "tier": ["sd2.5-pro", "sd2.5-max-c", "sd2-pro", "sd2-max-c", "sd2-max-900-c", "sd2-pro-900-c", "h3-standard", "h3-comic", "h3-lite"] } },
+        { "value": 20, "label": "20", "availableWhen": { "tier": ["sd2.5-pro", "sd2.5-max-c"] } },
+        { "value": 25, "label": "25", "availableWhen": { "tier": ["sd2.5-pro", "sd2.5-max-c"] } },
+        { "value": 30, "label": "30", "availableWhen": { "tier": ["sd2.5-pro", "sd2.5-max-c", "sd2.5-max-900-c", "sd2.5-pro-900-c"] } }
+      ]
+    },
+    {
+      "key": "firstFrame",
+      "type": "media",
+      "kind": "images",
+      "style": "frame",
+      "label": "首帧",
+      "hint": "起始画面",
+      "required": true,
+      "showIf": { "mode": ["first-last-frame"] },
+      "maxCount": {
+        "byFacet": "tier",
+        "values": {
+          "sd2.5-pro": 1,
+          "sd2.5-max-c": 1,
+          "sd2-pro": 1,
+          "sd2-fast": 1,
+          "sd2-mini": 1,
+          "sd2-max-c": 1,
+          "h3-standard": 1,
+          "h3-comic": 1
+        },
+        "default": 0
+      }
+    },
+    {
+      "key": "lastFrame",
+      "type": "media",
+      "kind": "images",
+      "style": "frame",
+      "label": "尾帧",
+      "hint": "终止画面 · 可选",
+      "showIf": { "mode": ["first-last-frame"] },
+      "maxCount": {
+        "byFacet": "tier",
+        "values": {
+          "sd2.5-pro": 1,
+          "sd2.5-max-c": 1,
+          "sd2-pro": 1,
+          "sd2-fast": 1,
+          "sd2-mini": 1,
+          "sd2-max-c": 1,
+          "h3-standard": 1,
+          "h3-comic": 1
+        },
+        "default": 0
+      }
+    },
+    {
+      "key": "multiImage",
+      "type": "media",
+      "kind": "images",
+      "style": "thumbnail",
+      "label": "参考图片",
+      "hint": "可选提供参考图片帮助控制画面风格与人物主体，可拖拽上传。",
+      "requiredHint": "MiniMax H3 2K / 4K 超清模式必须至少提供 1 张参考图片。",
+      "requiredIf": { "tier": ["h3-standard", "h3-comic"], "resolution": ["2K", "4K"] },
+      "showIf": { "mode": ["multi-reference"] },
+      "maxCount": {
+        "byFacet": "tier",
+        "values": {
+          "sd2.5-pro": 30,
+          "sd2.5-max-c": 30,
+          "sd2.5-max-900-c": 10,
+          "sd2.5-pro-900-c": 30,
+          "sd2-pro": 9,
+          "sd2-fast": 9,
+          "sd2-mini": 9,
+          "sd2-max-c": 9,
+          "sd2-max-900-c": 9,
+          "sd2-pro-900-c": 9,
+          "h3-standard": 9,
+          "h3-comic": 9,
+          "h3-lite": 4
+        },
+        "default": 0
+      }
+    },
+    {
+      "key": "multiVideo",
+      "type": "media",
+      "kind": "videos",
+      "style": "chip",
+      "label": "参考视频",
+      "accent": "blue",
+      "showIf": { "mode": ["multi-reference"] },
+      "maxCount": {
+        "byFacet": "tier",
+        "values": {
+          "sd2.5-pro": 10,
+          "sd2.5-max-c": 10,
+          "sd2-pro": 3,
+          "sd2-fast": 3,
+          "sd2-mini": 3,
+          "sd2-max-c": 3,
+          "h3-standard": 3,
+          "h3-comic": 3
+        },
+        "default": 0
+      }
+    },
+    {
+      "key": "multiAudio",
+      "type": "media",
+      "kind": "audios",
+      "style": "chip",
+      "label": "参考音频",
+      "accent": "emerald",
+      "showIf": { "mode": ["multi-reference"] },
+      "maxCount": {
+        "byFacet": "tier",
+        "values": {
+          "sd2.5-pro": 10,
+          "sd2.5-max-c": 10,
+          "sd2-pro": 3,
+          "sd2-fast": 3,
+          "sd2-mini": 3,
+          "sd2-max-c": 3,
+          "h3-standard": 3,
+          "h3-comic": 3
+        },
+        "default": 0
+      }
+    },
+    {
+      "key": "prompt",
+      "type": "textarea",
+      "label": "提示词描述",
+      "icon": "clapperboard",
+      "required": true,
+      "maxLength": 5000,
+      "rows": 9,
+      "placeholder": "描述你想生成的视频画面，例如：无人机穿梭在赛博朋克霓虹雨夜中，电影级运镜，细腻水洼倒影...",
+      "presets": [
+        "电影感运镜，4K超高清画质，柔和光影，景深虚化",
+        "史诗级日落延时摄影，金色云层流动，壮丽自然风景",
+        "赛博朋克霓虹街道，雨夜积水倒影，电影质感",
+        "细腻特写微距镜头，光斑闪烁，细节分明",
+        "精美二次元动漫风格，唯美动态光影，生动表情",
+        "慢动作高速摄影，水滴飞溅，极具视觉冲击力"
+      ]
+    }
+  ]
+}

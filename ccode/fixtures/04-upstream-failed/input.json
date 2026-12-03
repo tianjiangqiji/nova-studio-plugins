@@ -1,0 +1,10 @@
+{
+  "facets": { "tier": "sd2-pro", "resolution": "4K" },
+  "fields": {
+    "mode": "multi-reference",
+    "aspectRatio": "16:9",
+    "seconds": 5,
+    "prompt": "测试失败情况"
+  },
+  "media": {}
+}

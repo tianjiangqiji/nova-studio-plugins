@@ -1,0 +1,175 @@
+{
+  "apiVersion": 1,
+  "id": "orcarouter",
+  "name": "OrcaRouter",
+  "version": "1.0.0",
+  "kind": "provider",
+  "capabilities": ["text", "image"],
+  "description": "多模型 API 路由网关，聚合 200+ 模型并提供多款免费大模型",
+  "author": "OrcaRouter",
+  "homepage": "https://www.orcarouter.ai/ref/ref_e5d3f1237deee083dd71",
+  "outputs": ["text", "image"],
+  "credential": {
+    "source": "client",
+    "label": "OrcaRouter API Key",
+    "defaultBaseUrl": "https://api.orcarouter.ai/v1",
+    "baseUrlEditable": false,
+    "helpUrl": "https://www.orcarouter.ai/ref/ref_e5d3f1237deee083dd71"
+  },
+  "permissions": {
+    "hosts": ["api.orcarouter.ai"]
+  },
+  "sponsor": {
+    "badge": "赞助商",
+    "summary": "OrcaRouter 聚合 OpenAI、Anthropic、Google Gemini、DeepSeek、Qwen、Grok 等 200+ 主流模型，支持智能路由与多款免费大模型池（orcarouter/free、DeepSeek、GLM 等）。",
+    "highlights": [
+      "免费模型直用：提供 orcarouter/free、deepseek/deepseek-v4.1-flash-free、z-ai/glm-5.3-flash-free 等零成本选项",
+      "多协议统一接入：通过同一 OpenAI 兼容网关调用 GPT-5 / Claude / Gemini / Qwen / DeepSeek 与图像模型",
+      "模型数量较多：点击「自动读取模型」后支持三类对比与按前缀筛选勾选，避免一次性导入全部模型"
+    ],
+    "perks": {
+      "title": "注册获取 Key",
+      "description": "通过入口注册 OrcaRouter 账号并创建 API Key，即可在「模型配置」使用免费与全量路由模型",
+      "url": "https://www.orcarouter.ai/ref/ref_e5d3f1237deee083dd71"
+    },
+    "links": [
+      { "label": "注册 / 获取 Key", "url": "https://www.orcarouter.ai/ref/ref_e5d3f1237deee083dd71" },
+      { "label": "模型目录", "url": "https://www.orcarouter.ai/models" },
+      { "label": "接入文档", "url": "https://docs.orcarouter.ai/" }
+    ]
+  },
+  "provider": {
+    "defaultKind": "openai-compatible",
+    "listProtocol": "openai",
+    "presetModels": [
+      {
+        "modelId": "orcarouter/free",
+        "name": "OrcaRouter Free (免费路由)",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "orcarouter/fusion",
+        "name": "OrcaRouter Fusion",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "deepseek/deepseek-v4.1-flash-free",
+        "name": "DeepSeek V4.1 Flash (免费)",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "deepseek/deepseek-v4-flash-free",
+        "name": "DeepSeek V4 Flash (免费)",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "z-ai/glm-5.3-flash-free",
+        "name": "GLM 5.3 Flash (免费)",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "tencent/hy4-preview-free",
+        "name": "Hunyuan 4 Preview (免费)",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "openai/gpt-5.4",
+        "name": "GPT-5.4",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "anthropic/claude-sonnet-5.5",
+        "name": "Claude Sonnet 5.5",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "google/gemini-3.8-flash",
+        "name": "Gemini 3.8 Flash",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "qwen/qwen3.8-max",
+        "name": "Qwen 3.8 Max",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "openai/gpt-image-1.5",
+        "name": "GPT Image 1.5",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "google/gemini-3.1-flash-image-preview",
+        "name": "Gemini 3.1 Flash Image",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      }
+    ],
+    "modelRules": [
+      {
+        "match": "(text-embedding|gemini-embedding)",
+        "ignore": true
+      },
+      {
+        "match": "^(kling/|minimax/minimax-h3$)",
+        "uses": ["video"]
+      },
+      {
+        "match": "(-tts$|/tts-|tts-preview)",
+        "uses": ["audio"]
+      },
+      {
+        "match": "^grok/grok-imagine-image",
+        "uses": ["image"],
+        "imageProtocol": "grok",
+        "maxRefImages": 3,
+        "maxOutputSize": "2K"
+      },
+      {
+        "match": "^(openai/gpt-image|gpt-image-)",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "match": "^google/(gemini-.*-image|imagen-)",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "match": "^openai/(gpt-5|gpt-6)",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "match": "^gpt-5",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "match": "^(orcarouter/|openai/|anthropic/|google/|deepseek/|qwen/|grok/|kimi/|minimax/|z-ai/|xiaomi/|tencent/|meta/|obsidian/|thinkingmachines/|typesafe/|codex-)",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      }
+    ]
+  }
+}

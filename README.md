@@ -38,6 +38,8 @@ my-plugin/
 | [`_template-provider/`](_template-provider/) | Single-File Provider | **Built-in / sponsor provider template** (`text` & `image`). Single `manifest.json` with sponsor banner & `modelRules`. |
 | [`_template-video/`](_template-video/) | Two-File Driver | **Official recommended video template**. Pure JS driver, auto UI synthesis. Copy it to start. |
 | [`sora/`](sora/) | Two-File Driver | **OpenAI Sora production plugin**. Clean JS driver with full fixtures. |
+| [`ccode/`](ccode/) | Two-File Driver | **Official built-in pack** (text + image + video). Ships inside the Nova Studio Docker image. |
+| [`orcarouter/`](orcarouter/) | Single-File Provider | **Official built-in sponsor pack** (text + image). Ships inside the Nova Studio Docker image. |
 | [`_example-video/`](_example-video/) | Declarative | Classic 3-JSON declarative template. |
 
 > Directories prefixed with `_` are automatically ignored by the host during scanning.
