@@ -7,7 +7,7 @@
   "capabilities": ["text", "image"],
   "description": "一站式大模型 API 网关，GPT / Claude / Gemini / Grok 与主流生图模型一个 Key 全部调用",
   "author": "88API",
-  "homepage": "https://88api.ai",
+  "homepage": "https://88api.ai/register?aff=90gU",
   "outputs": ["text", "image"],
   "credential": {
     "source": "client",
@@ -29,11 +29,11 @@
     ],
     "perks": {
       "title": "获取 API Key",
-      "description": "注册 88API 后在「令牌」页面创建 API Key，分组选要用的模型所在分组（或自动分组），填到这里即可使用",
-      "url": "https://88api.ai/console/token"
+      "description": "通过入口注册 88API 后在「令牌」页面创建 API Key，分组选要用的模型所在分组（或自动分组），填到这里即可使用",
+      "url": "https://88api.ai/register?aff=90gU"
     },
     "links": [
-      { "label": "注册 / 获取 Key", "url": "https://88api.ai/register" },
+      { "label": "注册 / 获取 Key", "url": "https://88api.ai/register?aff=90gU" },
       { "label": "模型与价格", "url": "https://88api.ai/pricing" },
       { "label": "接入文档", "url": "https://88api.ai/zh/docs/" }
     ]
