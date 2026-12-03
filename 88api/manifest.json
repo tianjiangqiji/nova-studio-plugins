@@ -1,0 +1,75 @@
+{
+  "apiVersion": 1,
+  "id": "88api",
+  "name": "88API",
+  "version": "1.0.0",
+  "kind": "provider",
+  "capabilities": ["text", "image"],
+  "description": "一站式大模型 API 网关，GPT / Claude / Gemini / Grok 与主流生图模型一个 Key 全部调用",
+  "author": "88API",
+  "homepage": "https://88api.ai",
+  "outputs": ["text", "image"],
+  "credential": {
+    "source": "client",
+    "label": "88API Key",
+    "defaultBaseUrl": "https://api.88api.ai",
+    "baseUrlEditable": false,
+    "helpUrl": "https://88api.ai/console/token"
+  },
+  "permissions": {
+    "hosts": ["api.88api.ai"]
+  },
+  "sponsor": {
+    "badge": "赞助商",
+    "summary": "88API 是兼容 OpenAI、Anthropic、Google Gemini 原生协议的统一网关，覆盖 GPT-6.2、Claude Opus / Sonnet 5.5、Gemini 3.8 / 4、Grok、DeepSeek、Qwen、Kimi、GLM 等文本模型，以及 GPT Image 2.6、Gemini Nano Banana 2.1、Grok Imagine 2.0、Seedream 5.5 等生图模型。",
+    "highlights": [
+      "原生多协议：OpenAI Responses / Chat Completions、Anthropic Messages、Gemini generateContent 都能直接用",
+      "生图预设涵盖 GPT Image 2 ~ 2.6、Gemini 3 Pro Image / Nano Banana 2.1（最高 4K）与 Grok Imagine 2.0",
+      "按量计费，控制台可按模型分组创建令牌"
+    ],
+    "perks": {
+      "title": "获取 API Key",
+      "description": "注册 88API 后在「令牌」页面创建 API Key，分组选要用的模型所在分组（或自动分组），填到这里即可使用",
+      "url": "https://88api.ai/console/token"
+    },
+    "links": [
+      { "label": "注册 / 获取 Key", "url": "https://88api.ai/register" },
+      { "label": "模型与价格", "url": "https://88api.ai/pricing" },
+      { "label": "接入文档", "url": "https://88api.ai/zh/docs/" }
+    ]
+  },
+  "provider": {
+    "defaultKind": "openai-compatible",
+    "listProtocol": "openai",
+    "presetModels": [
+      { "modelId": "gpt-6.2-astra", "name": "GPT-6.2 Astra", "uses": ["text"], "textProtocol": "openai-responses" },
+      { "modelId": "gpt-6.2-sol", "name": "GPT-6.2 Sol", "uses": ["text"], "textProtocol": "openai-responses" },
+      { "modelId": "claude-opus-5-5", "name": "Claude Opus 5.5", "uses": ["text"], "textProtocol": "anthropic-messages" },
+      { "modelId": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5", "uses": ["text"], "textProtocol": "anthropic-messages" },
+      { "modelId": "gemini-3.8-flash", "name": "Gemini 3.8 Flash", "uses": ["text"], "textProtocol": "google-gemini" },
+      { "modelId": "grok-4.7", "name": "Grok 4.7", "uses": ["text"], "textProtocol": "openai-chat-completions" },
+      { "modelId": "deepseek-v4.1-flash", "name": "DeepSeek V4.1 Flash", "uses": ["text"], "textProtocol": "openai-chat-completions" },
+      { "modelId": "qwen3.8-max", "name": "Qwen 3.8 Max", "uses": ["text"], "textProtocol": "openai-chat-completions" },
+      { "modelId": "gpt-image-2", "name": "GPT Image 2", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 16, "maxOutputSize": "4K", "supportsAdvancedParams": true },
+      { "modelId": "gpt-image-2.6-flare", "name": "GPT Image 2.6 Flare", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 16, "maxOutputSize": "4K", "supportsAdvancedParams": true },
+      { "modelId": "gemini-3-pro-image", "name": "Gemini 3 Pro Image", "uses": ["image"], "imageProtocol": "google", "maxRefImages": 14, "maxOutputSize": "4K" },
+      { "modelId": "gemini-3.1-flash-image", "name": "Gemini 3.1 Flash Image", "uses": ["image"], "imageProtocol": "google", "maxRefImages": 14, "maxOutputSize": "4K" },
+      { "modelId": "gemini-nano-banana-2.1", "name": "Gemini Nano Banana 2.1", "uses": ["image"], "imageProtocol": "google", "maxRefImages": 14, "maxOutputSize": "4K" },
+      { "modelId": "grok-imagine-image-2.0", "name": "Grok Imagine Image 2.0", "uses": ["image"], "imageProtocol": "grok", "maxRefImages": 5, "maxOutputSize": "2K" }
+    ],
+    "modelRules": [
+      { "match": "(embedding|rerank|moderation)", "ignore": true },
+      { "match": "^(doubao-seedance-|kling-|minimax-h3|magi-|wan[0-9.]+-video|grok-imagine-video|gemini-omni-|video-upscale)", "uses": ["video"] },
+      { "match": "^grok-(tts|stt|voice)", "uses": ["audio"] },
+      { "match": "^grok-imagine-(image|edit)", "uses": ["image"], "imageProtocol": "grok", "maxRefImages": 3, "maxOutputSize": "2K" },
+      { "match": "^(az-)?gpt-image-", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 16, "maxOutputSize": "4K", "supportsAdvancedParams": true },
+      { "match": "^gemini-.*(image|nano-banana)", "uses": ["image"], "imageProtocol": "google", "maxRefImages": 14, "maxOutputSize": "4K" },
+      { "match": "^doubao-seedream-", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 10, "maxOutputSize": "2K" },
+      { "match": "^midjourney-", "uses": ["image"], "imageProtocol": "openai", "maxRefImages": 10, "maxOutputSize": "2K" },
+      { "match": "^claude-", "uses": ["text"], "textProtocol": "anthropic-messages" },
+      { "match": "^gemini-", "uses": ["text"], "textProtocol": "google-gemini" },
+      { "match": "^(gpt-[56]|codex-)", "uses": ["text"], "textProtocol": "openai-responses" },
+      { "match": "^(grok-|deepseek-|qwen|kimi-|glm-|mimo-|hy[0-9]|minimax-m)", "uses": ["text"], "textProtocol": "openai-chat-completions" }
+    ]
+  }
+}

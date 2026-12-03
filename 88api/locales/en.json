@@ -1,0 +1,25 @@
+{
+  "name": "88API",
+  "description": "All-in-one LLM API gateway: GPT / Claude / Gemini / Grok and leading image models with a single key",
+  "credential": {
+    "label": "88API Key"
+  },
+  "sponsor": {
+    "badge": "Sponsor",
+    "summary": "88API is a unified gateway compatible with the native OpenAI, Anthropic and Google Gemini protocols. It covers text models such as GPT-6.2, Claude Opus / Sonnet 5.5, Gemini 3.8 / 4, Grok, DeepSeek, Qwen, Kimi and GLM, plus image models including GPT Image 2.6, Gemini Nano Banana 2.1, Grok Imagine 2.0 and Seedream 5.5.",
+    "highlights": [
+      "Native multi-protocol: OpenAI Responses / Chat Completions, Anthropic Messages and Gemini generateContent all work directly",
+      "Image presets include GPT Image 2 ~ 2.6, Gemini 3 Pro Image / Nano Banana 2.1 (up to 4K) and Grok Imagine 2.0",
+      "Pay as you go; create tokens per model group in the console"
+    ],
+    "perks": {
+      "title": "Get an API Key",
+      "description": "Sign up for 88API, create an API key on the Tokens page, choose the group that contains the models you need (or the auto group), and paste it here"
+    },
+    "links": {
+      "注册 / 获取 Key": "Sign Up / Get Key",
+      "模型与价格": "Models & Pricing",
+      "接入文档": "Documentation"
+    }
+  }
+}
