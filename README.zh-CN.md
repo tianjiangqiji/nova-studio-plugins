@@ -65,6 +65,14 @@ cd tmp && git sparse-checkout set sora && mv sora .. && cd .. && rm -rf tmp
 
 或者最朴素的方式——下载 zip，把 `sora/` 目录拖进 `backend/plugins/`。
 
+**Docker 部署**：compose 会把宿主机 `./plugins` 挂载覆盖镜像内置插件目录，所以直接把整个合集 clone 成那个文件夹即可——宿主会静默跳过文件和 `.`、`_` 开头的目录（`.git`、`_template-*`），无需任何清理：
+
+```bash
+mkdir -p data
+git clone --depth 1 https://github.com/tianjiangqiji/nova-studio-plugins.git plugins
+# 后续更新：cd plugins && git pull && docker compose restart
+```
+
 装完**不用重启后端**：设置 → 插件里点一下「刷新」，宿主会重扫目录。
 
 ## 极简开发指南（推荐）

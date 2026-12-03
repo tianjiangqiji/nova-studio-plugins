@@ -65,6 +65,14 @@ cd tmp && git sparse-checkout set some-plugin && mv some-plugin .. && cd .. && r
 
 Or the simplest way — download the zip and drag the plugin directory into `backend/plugins/`.
 
+**Docker deployment**: the compose file mounts `./plugins` over the in-image plugins dir, so clone the whole collection directly as that folder — the host silently skips files and dirs starting with `.` or `_` (`.git`, `_template-*`), so nothing needs pruning:
+
+```bash
+mkdir -p data
+git clone --depth 1 https://github.com/tianjiangqiji/nova-studio-plugins.git plugins
+# update later: cd plugins && git pull && docker compose restart
+```
+
 **No backend restart needed**: hit Reload under Settings → Plugins and the host rescans the directory.
 
 ## Writing a plugin
