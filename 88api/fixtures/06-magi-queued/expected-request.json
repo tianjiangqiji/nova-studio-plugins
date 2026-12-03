@@ -1,0 +1,17 @@
+{
+  "model": "magi-2@1080p",
+  "method": "POST",
+  "url": "https://upstream.test/v1/videos",
+  "body": {
+    "model": "magi-2",
+    "prompt": "老电影质感的城市街景",
+    "seconds": 8,
+    "aspect_ratio": "4:3",
+    "images": [
+      "https://host.test/api/nova/plugin-media/city.jpg"
+    ],
+    "videos": [
+      "https://host.test/api/nova/plugin-media/ref.mp4"
+    ]
+  }
+}

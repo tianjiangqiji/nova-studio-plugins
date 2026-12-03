@@ -1,0 +1,6 @@
+{
+  "id": "task_fail",
+  "object": "video",
+  "status": "queued",
+  "progress": 0
+}

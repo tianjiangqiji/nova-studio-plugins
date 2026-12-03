@@ -1,0 +1,17 @@
+{
+  "facets": {
+    "tier": "omni-1.2",
+    "resolution": "720p"
+  },
+  "fields": {
+    "mode": "multi-reference",
+    "aspectRatio": "16:9",
+    "seconds": 3,
+    "prompt": "测试失败场景"
+  },
+  "media": {
+    "multiImage": [
+      "https://host.test/api/nova/plugin-media/x.png"
+    ]
+  }
+}

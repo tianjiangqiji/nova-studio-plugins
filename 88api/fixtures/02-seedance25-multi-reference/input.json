@@ -1,0 +1,24 @@
+{
+  "facets": {
+    "tier": "sd2.5",
+    "resolution": "720p"
+  },
+  "fields": {
+    "mode": "multi-reference",
+    "aspectRatio": "9:16",
+    "seconds": 15,
+    "prompt": "参考图1的人物在参考视频的场景里跳舞，配参考音频的节奏"
+  },
+  "media": {
+    "multiImage": [
+      "https://host.test/api/nova/plugin-media/a.png",
+      "https://host.test/api/nova/plugin-media/b.png"
+    ],
+    "multiVideo": [
+      "https://host.test/api/nova/plugin-media/c.mp4"
+    ],
+    "multiAudio": [
+      "https://host.test/api/nova/plugin-media/d.mp3"
+    ]
+  }
+}

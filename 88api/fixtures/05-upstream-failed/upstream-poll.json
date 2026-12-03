@@ -1,0 +1,10 @@
+{
+  "id": "task_fail",
+  "object": "video",
+  "status": "failed",
+  "progress": 0,
+  "error": {
+    "code": "task_failed",
+    "message": "内容审核未通过，本次不扣费"
+  }
+}
