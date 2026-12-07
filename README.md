@@ -41,6 +41,7 @@ my-plugin/
 | [`ccode/`](ccode/) | Two-File Driver | **Official built-in pack** (text + image + video). Ships inside the Nova Studio Docker image. |
 | [`orcarouter/`](orcarouter/) | Single-File Provider | **Official built-in sponsor pack** (text + image). Ships inside the Nova Studio Docker image. |
 | [`88api/`](88api/) | Minimal Two-File | **Sponsor pack** (text + image + video): 88API gateway with GPT / Claude / Gemini / Grok, GPT Image / Nano Banana / Grok Imagine, and 17 video models (Seedance, Kling, MiniMax H3, MAGI-2, Grok, Gemini Omni, Wan). |
+| [`infistar/`](infistar/) | Single-File Provider | **Sponsor pack** (text + image): Infistar gateway aggregating 200+ models, preset with GPT-6.2 / Claude 5.5 / Gemini 4 / Grok / DeepSeek / Qwen / GLM and GPT Image 2.6 / Nano Banana 2.1 / Grok Imagine / Seedream image models. |
 | [`_example-video/`](_example-video/) | Declarative | Classic 3-JSON declarative template. |
 
 > Directories prefixed with `_` are automatically ignored by the host during scanning.
