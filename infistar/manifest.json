@@ -1,0 +1,246 @@
+{
+  "apiVersion": 1,
+  "id": "infistar",
+  "name": "Infistar",
+  "version": "1.0.0",
+  "kind": "provider",
+  "capabilities": ["text", "image"],
+  "description": "一站式多模型 API 聚合平台，一个 Key 调用 200+ 主流文本与生图模型",
+  "author": "Infistar",
+  "homepage": "https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link",
+  "outputs": ["text", "image"],
+  "credential": {
+    "source": "client",
+    "label": "Infistar API Key",
+    "defaultBaseUrl": "https://infistar.cc",
+    "baseUrlEditable": false,
+    "helpUrl": "https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link"
+  },
+  "permissions": {
+    "hosts": ["infistar.cc"]
+  },
+  "sponsor": {
+    "badge": "赞助商",
+    "summary": "Infistar（无限星河）是兼容 OpenAI、Anthropic 与 Google Gemini 原生协议的统一大模型 API 网关，聚合 GPT-6.2、Claude Opus / Sonnet 5.5、Gemini 4、Grok、DeepSeek、Qwen、GLM、Kimi 等 200+ 文本模型，以及 GPT Image 2.6、Gemini Nano Banana 2.1 / 3 Pro Image、Grok Imagine、豆包 Seedream 等生图模型。",
+    "highlights": [
+      "多协议原生兼容：同一 API Key 直接支持 OpenAI Responses / Chat Completions、Anthropic Messages 与 Google Gemini 原生接口",
+      "预设主流旗舰模型：内置 GPT-6.2、Claude 5.5、Gemini 4 文本模型与 GPT Image 2.6、Nano Banana 2.1、Seedream 生图模型",
+      "模型分类规则完善：点击「从 /v1/models 获取模型」即可自动识别文本、生图、视频与音频模型并补全协议参数"
+    ],
+    "perks": {
+      "title": "注册获取 API Key",
+      "description": "通过 Nova Studio 专属入口注册 Infistar 账号并在控制台创建 API 令牌，填入此处即可一键使用全量文本与生图模型",
+      "url": "https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link"
+    },
+    "links": [
+      {
+        "label": "注册 / 获取 Key",
+        "url": "https://www.infistar.cc/register?aff=KB2QKELD&ref_source=link"
+      },
+      {
+        "label": "模型与价格",
+        "url": "https://infistar.cc/pricing"
+      },
+      {
+        "label": "API 令牌",
+        "url": "https://infistar.cc/console/token"
+      }
+    ]
+  },
+  "provider": {
+    "defaultKind": "openai-compatible",
+    "listProtocol": "openai",
+    "presetModels": [
+      {
+        "modelId": "gpt-6.2-astra",
+        "name": "GPT-6.2 Astra",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "gpt-6.2-sol",
+        "name": "GPT-6.2 Sol",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "modelId": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "uses": ["text"],
+        "textProtocol": "anthropic-messages"
+      },
+      {
+        "modelId": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "uses": ["text"],
+        "textProtocol": "anthropic-messages"
+      },
+      {
+        "modelId": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "uses": ["text"],
+        "textProtocol": "google-gemini"
+      },
+      {
+        "modelId": "gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "uses": ["text"],
+        "textProtocol": "google-gemini"
+      },
+      {
+        "modelId": "grok-4.7",
+        "name": "Grok 4.7",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "deepseek-v4-pro",
+        "name": "DeepSeek V4 Pro",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "qwen3.6-plus",
+        "name": "Qwen 3.6 Plus",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "glm-5.4",
+        "name": "GLM 5.4",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      },
+      {
+        "modelId": "gpt-image-2.6-flare",
+        "name": "GPT Image 2.6 Flare",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gpt-image-2.6-sunburst",
+        "name": "GPT Image 2.6 Sunburst",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gpt-image-2",
+        "name": "GPT Image 2",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "modelId": "gemini-nano-banana-2.1",
+        "name": "Gemini Nano Banana 2.1",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "modelId": "gemini-3-pro-image",
+        "name": "Gemini 3 Pro Image",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "modelId": "gemini-3.1-flash-image",
+        "name": "Gemini 3.1 Flash Image",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "modelId": "grok-imagine-image",
+        "name": "Grok Imagine Image",
+        "uses": ["image"],
+        "imageProtocol": "grok",
+        "maxRefImages": 5,
+        "maxOutputSize": "2K"
+      },
+      {
+        "modelId": "doubao-seedream-5-0-flash",
+        "name": "Doubao Seedream 5.0 Flash",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 10,
+        "maxOutputSize": "2K"
+      }
+    ],
+    "modelRules": [
+      {
+        "match": "(embedding|rerank|bge-|moderation|^jev-)",
+        "ignore": true
+      },
+      {
+        "match": "^(doubao-seedance-|kling-|minimax-h3|vidu|jimeng-video-|wan[0-9.]+-(video|t2v|i2v))",
+        "uses": ["video"]
+      },
+      {
+        "match": "(-tts(-preview)?$|-asr-|qwen-audio-|^speech-)",
+        "uses": ["audio"]
+      },
+      {
+        "match": "^grok-imagine-image",
+        "uses": ["image"],
+        "imageProtocol": "grok",
+        "maxRefImages": 5,
+        "maxOutputSize": "2K"
+      },
+      {
+        "match": "^gpt-image-",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 16,
+        "maxOutputSize": "4K",
+        "supportsAdvancedParams": true
+      },
+      {
+        "match": "^gemini-.*(image|nano-banana)",
+        "uses": ["image"],
+        "imageProtocol": "google",
+        "maxRefImages": 14,
+        "maxOutputSize": "4K"
+      },
+      {
+        "match": "^(doubao-seedream-|qwen-image-|wan[0-9.]+-image|jimeng-image-)",
+        "uses": ["image"],
+        "imageProtocol": "openai",
+        "maxRefImages": 10,
+        "maxOutputSize": "2K"
+      },
+      {
+        "match": "^claude-",
+        "uses": ["text"],
+        "textProtocol": "anthropic-messages"
+      },
+      {
+        "match": "^gemini-",
+        "uses": ["text"],
+        "textProtocol": "google-gemini"
+      },
+      {
+        "match": "^(gpt-[56]|codex-)",
+        "uses": ["text"],
+        "textProtocol": "openai-responses"
+      },
+      {
+        "match": "^(gpt-4|o[134]($|-)|grok-|deepseek-|qwen|kimi-|glm-|doubao-|hunyuan-|hy[0-9]|minimax-|mimo-|step-|longcat-|muse-|ling-)",
+        "uses": ["text"],
+        "textProtocol": "openai-chat-completions"
+      }
+    ]
+  }
+}

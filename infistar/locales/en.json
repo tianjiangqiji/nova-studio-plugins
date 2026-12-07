@@ -1,0 +1,25 @@
+{
+  "name": "Infistar",
+  "description": "All-in-one multi-model API gateway with 200+ leading text and image models under one key",
+  "credential": {
+    "label": "Infistar API Key"
+  },
+  "sponsor": {
+    "badge": "Sponsor",
+    "summary": "Infistar is a unified AI API gateway natively compatible with OpenAI, Anthropic, and Google Gemini protocols, aggregating 200+ text models (GPT-6.2, Claude Opus / Sonnet 5.5, Gemini 4, Grok, DeepSeek, Qwen, GLM, Kimi) and image models (GPT Image 2.6, Gemini Nano Banana 2.1 / 3 Pro Image, Grok Imagine, Doubao Seedream).",
+    "highlights": [
+      "Native multi-protocol support: invoke OpenAI Responses / Chat Completions, Anthropic Messages, and Google Gemini APIs with one API Key",
+      "Curated presets: pre-configured with flagship text models (GPT-6.2, Claude 5.5, Gemini 4) and image models (GPT Image 2.6, Nano Banana 2.1, Seedream)",
+      "Smart model classification: clicking \"Auto-Fetch Models\" automatically categorizes text, image, video, and audio models with the right protocols"
+    ],
+    "perks": {
+      "title": "Sign Up for API Key",
+      "description": "Register an Infistar account via the Nova Studio referral link and create an API token in the console to use all text and image models"
+    },
+    "links": {
+      "注册 / 获取 Key": "Sign Up / Get Key",
+      "模型与价格": "Models & Pricing",
+      "API 令牌": "API Tokens"
+    }
+  }
+}
