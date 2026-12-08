@@ -1,0 +1,17 @@
+{
+  "facets": {
+    "tier": "seedance-2.0",
+    "resolution": "4K"
+  },
+  "fields": {
+    "mode": "multi-reference",
+    "aspectRatio": "9:16",
+    "seconds": 15,
+    "prompt": "海面日落，平滑运镜"
+  },
+  "media": {
+    "multiImage": [
+      "https://host.test/api/nova/plugin-media/forest.png"
+    ]
+  }
+}

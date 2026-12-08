@@ -1,14 +1,6 @@
 'use strict';
 
-/**
- * Ccode API 视频驱动（Seedance 2 / Seedance 2.5 / MiniMax H3 统一适配）
- *
- * 协议差异（对齐 Ccode 商业版上游网关）：
- * - Seedance 系列：/v1/videos，不传 size 与 workflow_id；参考视频/音频字段为 videos / audios；
- *   900 按次特惠模型自动补充「时长 15 秒 / 30 秒」保护后缀。
- * - MiniMax H3 系列：/v1/videos，首尾帧传 workflow_id: "fl2v"，2K/4K 传 size；
- *   参考视频/音频字段为 reference_videos / reference_audios。
- */
+/** Ccode 视频驱动，统一 Seedance 与 Wan 的 OpenAI Video 请求协议。 */
 
 function pickString(obj, paths) {
   for (const rawPath of paths) {
@@ -53,51 +45,23 @@ function buildSubmit(ctx) {
   const fields = ctx.fields || {};
   const media = ctx.media || {};
   const facet = ctx.facet || {};
-  const isSeedance = model.startsWith('seedance-');
-
-  let prompt = String(fields.prompt || '').trim();
-  if (isSeedance && model.includes('-900-c')) {
-    const reqSeconds = model.includes('2.5') ? 30 : 15;
-    const regex = new RegExp(`(?:时长\\s*${reqSeconds}|${reqSeconds}\\s*(?:秒|s))`, 'i');
-    if (!regex.test(prompt)) {
-      prompt = `${prompt}，时长 ${reqSeconds} 秒`;
-    }
-  }
-
   const body = {
     model,
-    prompt,
-    seconds: String(Number(fields.seconds || (isSeedance && model.includes('-900-c') ? (model.includes('2.5') ? 30 : 15) : 5))),
+    prompt: String(fields.prompt || '').trim(),
+    seconds: String(Number(fields.seconds)),
+    aspect_ratio: String(fields.aspectRatio),
+    resolution: String(facet.resolution),
   };
-  if (fields.aspectRatio) {
-    body.aspect_ratio = String(fields.aspectRatio);
-  }
 
-  const images = fields.mode === 'first-last-frame'
-    ? [...(media.firstFrame || []), ...(media.lastFrame || [])]
-    : (media.multiImage || []);
-  if (images.length > 0) {
-    body.images = images;
-  }
-
-  const videos = media.multiVideo || [];
-  const audios = media.multiAudio || [];
-
-  if (isSeedance) {
-    if (!model.includes('-900-c')) {
-      if (videos.length > 0) body.videos = videos;
-      if (audios.length > 0) body.audios = audios;
-    }
+  if (fields.mode === 'first-last-frame') {
+    if (model !== 'wan-4') throw new Error('仅 Wan 4 支持首尾帧');
+    if (!media.firstFrame?.[0]) throw new Error('请提供首帧');
+    body.input_reference = media.firstFrame[0];
+    if (media.lastFrame?.[0]) body.image_end = media.lastFrame[0];
   } else {
-    const resolution = String(facet.resolution || '').toUpperCase();
-    if (resolution === '2K' || resolution === '4K') {
-      body.size = resolution;
-    }
-    if (fields.mode === 'first-last-frame') {
-      body.workflow_id = 'fl2v';
-    }
-    if (videos.length > 0) body.reference_videos = videos;
-    if (audios.length > 0) body.reference_audios = audios;
+    if (media.multiImage?.length) body.images = media.multiImage;
+    if (media.multiVideo?.length) body.videos = media.multiVideo;
+    if (media.multiAudio?.length) body.audios = media.multiAudio;
   }
 
   return {

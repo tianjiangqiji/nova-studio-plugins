@@ -1,0 +1,21 @@
+{
+  "model": "seedance-2.5",
+  "method": "POST",
+  "url": "https://upstream.test/v1/videos",
+  "body": {
+    "model": "seedance-2.5",
+    "prompt": "赛博朋克雨夜霓虹街道，航拍穿行镜头",
+    "seconds": "10",
+    "aspect_ratio": "16:9",
+    "resolution": "720P",
+    "images": [
+      "https://host.test/api/nova/plugin-media/ref1.png"
+    ],
+    "videos": [
+      "https://host.test/api/nova/plugin-media/clip1.mp4"
+    ],
+    "audios": [
+      "https://host.test/api/nova/plugin-media/bgm1.mp3"
+    ]
+  }
+}

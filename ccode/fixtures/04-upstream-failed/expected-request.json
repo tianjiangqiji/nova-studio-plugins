@@ -1,11 +1,12 @@
 {
-  "model": "seedance-2-pro-4k",
+  "model": "wan-3",
   "method": "POST",
   "url": "https://upstream.test/v1/videos",
   "body": {
-    "model": "seedance-2-pro-4k",
+    "model": "wan-3",
     "prompt": "测试失败情况",
     "seconds": "5",
-    "aspect_ratio": "16:9"
+    "aspect_ratio": "16:9",
+    "resolution": "720P"
   }
 }

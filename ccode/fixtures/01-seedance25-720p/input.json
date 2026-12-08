@@ -1,0 +1,23 @@
+{
+  "facets": {
+    "tier": "seedance-2.5",
+    "resolution": "720P"
+  },
+  "fields": {
+    "mode": "multi-reference",
+    "aspectRatio": "16:9",
+    "seconds": 10,
+    "prompt": "赛博朋克雨夜霓虹街道，航拍穿行镜头"
+  },
+  "media": {
+    "multiImage": [
+      "https://host.test/api/nova/plugin-media/ref1.png"
+    ],
+    "multiVideo": [
+      "https://host.test/api/nova/plugin-media/clip1.mp4"
+    ],
+    "multiAudio": [
+      "https://host.test/api/nova/plugin-media/bgm1.mp3"
+    ]
+  }
+}

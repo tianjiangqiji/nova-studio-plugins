@@ -1,5 +1,8 @@
 {
-  "facets": { "tier": "sd2-pro", "resolution": "4K" },
+  "facets": {
+    "tier": "wan-3",
+    "resolution": "720P"
+  },
   "fields": {
     "mode": "multi-reference",
     "aspectRatio": "16:9",

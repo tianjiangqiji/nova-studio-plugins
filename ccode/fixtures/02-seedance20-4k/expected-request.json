@@ -1,0 +1,15 @@
+{
+  "model": "seedance-2.0",
+  "method": "POST",
+  "url": "https://upstream.test/v1/videos",
+  "body": {
+    "model": "seedance-2.0",
+    "prompt": "海面日落，平滑运镜",
+    "seconds": "15",
+    "aspect_ratio": "9:16",
+    "resolution": "4K",
+    "images": [
+      "https://host.test/api/nova/plugin-media/forest.png"
+    ]
+  }
+}

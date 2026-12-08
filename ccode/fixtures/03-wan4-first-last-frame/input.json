@@ -1,0 +1,20 @@
+{
+  "facets": {
+    "tier": "wan-4",
+    "resolution": "1080P"
+  },
+  "fields": {
+    "mode": "first-last-frame",
+    "aspectRatio": "16:9",
+    "seconds": 6,
+    "prompt": "人物从微笑转头望向远方"
+  },
+  "media": {
+    "firstFrame": [
+      "https://host.test/api/nova/plugin-media/start.png"
+    ],
+    "lastFrame": [
+      "https://host.test/api/nova/plugin-media/end.png"
+    ]
+  }
+}

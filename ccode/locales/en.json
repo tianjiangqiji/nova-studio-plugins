@@ -6,11 +6,11 @@
   },
   "sponsor": {
     "badge": "Nova Official",
-    "summary": "Official self-hosted high-value API relay. Unified platform for text (GPT-6.2 / Gemini 3.8 / DeepSeek / Claude), image (GPT-Image 2–2.6 / Gemini Nano Banana 2.1 / Grok Imagine 2.0), and Seedance 2 / 2.5 / MiniMax H3 video generation.",
+    "summary": "Official self-hosted high-value API relay. Unified platform for text (GPT-6.2 / Gemini 3.8 / DeepSeek / Claude), image (GPT-Image 2–2.6 / Gemini Nano Banana 2.1 / Grok Imagine 2.0), and Seedance 2.0 / 2.5 / Wan 3 / 4 video generation.",
     "highlights": [
       "Multi-protocol support: OpenAI, Google Gemini, Anthropic, Grok",
       "Image presets include GPT-Image 2.6, Gemini Nano Banana 2.1, and Grok Imagine 2.0 (up to 5 reference images)",
-      "Built-in video models: Seedance 2.5 (up to 30s / 30 reference images), Seedance 2, and full MiniMax H3 series"
+      "Built-in video models: Seedance 2.0 / 2.5 and Wan 3 / 4, up to 45s and 50 reference images."
     ],
     "perks": {
       "title": "Console Token",
@@ -22,216 +22,106 @@
     }
   },
   "models": {
-    "seedance-2.5-pro-480p": {
-      "name": "Seedance 2.5 Pro 480P",
-      "shortName": "SD2.5 Pro 480P",
-      "description": "2.5 Pro 480P · 4–30s · 30 imgs / 10 videos / 10 audios"
+    "seedance-2.5": {
+      "name": "Seedance 2.5",
+      "shortName": "SD 2.5",
+      "description": "480P–4K · 4–30s · 30 images / 10 videos / 10 audio"
     },
-    "seedance-2.5-pro-720p": {
-      "name": "Seedance 2.5 Pro 720P",
-      "shortName": "SD2.5 Pro 720P",
-      "description": "2.5 Pro 720P · 4–30s · 30 imgs / 10 videos / 10 audios"
+    "seedance-2.5-flash": {
+      "name": "Seedance 2.5 Flash",
+      "shortName": "SD 2.5 Flash",
+      "description": "480P–720P · 4–30s · 10 images / 5 videos / 5 audio"
     },
-    "seedance-2.5-pro-1080p": {
-      "name": "Seedance 2.5 Pro 1080P",
-      "shortName": "SD2.5 Pro 1080P",
-      "description": "2.5 Pro 1080P · 4–30s · 30 imgs / 10 videos / 10 audios"
+    "seedance-2.0": {
+      "name": "Seedance 2.0",
+      "shortName": "SD 2.0",
+      "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
     },
-    "seedance-2.5-max-720p-c": {
-      "name": "Seedance 2.5 Max 720P (Per-Call)",
-      "shortName": "SD2.5 Max 720P",
-      "description": "2.5 Full Max without face restrictions, billed per call · 4–30s · 30 imgs / 10 videos / 10 audios"
+    "seedance-2.0-fast": {
+      "name": "Seedance 2.0 Fast",
+      "shortName": "SD 2.0 Fast",
+      "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
     },
-    "seedance-2.5-max-720p-900-c": {
-      "name": "Seedance 2.5 Max 720P 900 (Per-Call)",
-      "shortName": "SD2.5 Max 900 720P",
-      "description": "2.5 Full Max 900 · Fixed 30s · Up to 10 reference images"
+    "seedance-2.0-mini": {
+      "name": "Seedance 2.0 Mini",
+      "shortName": "SD 2.0 Mini",
+      "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
     },
-    "seedance-2.5-pro-720p-900-c": {
-      "name": "Seedance 2.5 Pro 720P 900 (Per-Call)",
-      "shortName": "SD2.5 Pro 900 720P",
-      "description": "2.5 Per-Call Promo · Fixed 30s · Up to 30 reference images"
+    "wan-3": {
+      "name": "Wan 3",
+      "shortName": "Wan 3",
+      "description": "480P–1080P · 4–30s · 10 images / 5 videos / 5 audio"
     },
-    "seedance-2-pro-480p": {
-      "name": "Seedance 2 Pro 480P",
-      "shortName": "SD2 Pro 480P",
-      "description": "Pro 480P · 4–15s · 9 imgs / 3 videos / 3 audios"
-    },
-    "seedance-2-pro-720p": {
-      "name": "Seedance 2 Pro 720P",
-      "shortName": "SD2 Pro 720P",
-      "description": "Pro 720P · 4–15s · 9 imgs / 3 videos / 3 audios"
-    },
-    "seedance-2-pro-1080p": {
-      "name": "Seedance 2 Pro 1080P",
-      "shortName": "SD2 Pro 1080P",
-      "description": "Pro 1080P · 4–15s · 9 imgs / 3 videos / 3 audios"
-    },
-    "seedance-2-pro-4k": {
-      "name": "Seedance 2 Pro 4K",
-      "shortName": "SD2 Pro 4K",
-      "description": "Pro 4K · 4–15s · 9 imgs / 3 videos / 3 audios"
-    },
-    "seedance-2-fast-480p": {
-      "name": "Seedance 2 Fast 480P",
-      "shortName": "SD2 Fast 480P",
-      "description": "Fast 480P · 5/10s"
-    },
-    "seedance-2-fast-720p": {
-      "name": "Seedance 2 Fast 720P",
-      "shortName": "SD2 Fast 720P",
-      "description": "Fast 720P · 5/10s"
-    },
-    "seedance-2-mini-480p": {
-      "name": "Seedance 2 Mini 480P",
-      "shortName": "SD2 Mini 480P",
-      "description": "Mini 480P · 5/10s"
-    },
-    "seedance-2-mini-720p": {
-      "name": "Seedance 2 Mini 720P",
-      "shortName": "SD2 Mini 720P",
-      "description": "Mini 720P · 5/10s"
-    },
-    "seedance-2-max-720p-c": {
-      "name": "Seedance 2 Max 720P (Per-Call)",
-      "shortName": "SD2 Max 720P",
-      "description": "Full Max without face restrictions, billed per call · 4–15s"
-    },
-    "seedance-2-max-720p-900-c": {
-      "name": "Seedance 2 Max 720P 900 (Per-Call)",
-      "shortName": "SD2 Max 900 720P",
-      "description": "Full Max 900 · Fixed 15s · Up to 9 reference images"
-    },
-    "seedance-2-pro-720p-900-c": {
-      "name": "Seedance 2 Pro 720P 900 (Per-Call)",
-      "shortName": "SD2 Pro 900 720P",
-      "description": "Per-Call Face Tier · Fixed 15s · Up to 9 reference images"
-    },
-    "minimax-h3-original-768p": {
-      "name": "MiniMax H3 Standard 768P",
-      "shortName": "H3 Standard 768P",
-      "description": "Text-to-video with optional reference media"
-    },
-    "minimax-h3-original-1080p": {
-      "name": "MiniMax H3 Standard 1080P",
-      "shortName": "H3 Standard 1080P",
-      "description": "HD text-to-video with optional reference media"
-    },
-    "minimax-h3-original-cf-2k": {
-      "name": "MiniMax H3 Standard 2K",
-      "shortName": "H3 Standard 2K",
-      "description": "2K Ultra HD; reference image required"
-    },
-    "minimax-h3-original-cf-4k": {
-      "name": "MiniMax H3 Standard 4K",
-      "shortName": "H3 Standard 4K",
-      "description": "4K Ultra HD; reference image required"
-    },
-    "minimax-h3-comic-768p": {
-      "name": "MiniMax H3 Comic 768P",
-      "shortName": "H3 Comic 768P",
-      "description": "Anime/comic style; supports reference media"
-    },
-    "minimax-h3-comic-cf-2k": {
-      "name": "MiniMax H3 Comic 2K",
-      "shortName": "H3 Comic 2K",
-      "description": "Comic 2K Ultra HD; reference image required"
-    },
-    "minimax-h3-comic-cf-4k": {
-      "name": "MiniMax H3 Comic 4K",
-      "shortName": "H3 Comic 4K",
-      "description": "Comic 4K Ultra HD; reference image required"
-    },
-    "minimax-h3-quantized-768p": {
-      "name": "MiniMax H3 Quantized 768P",
-      "shortName": "H3 Quantized 768P",
-      "description": "Fast quantized tier, great cost performance"
+    "wan-4": {
+      "name": "Wan 4",
+      "shortName": "Wan 4",
+      "description": "480P–1080P · 2–45s · 50 images / 10 videos / 10 audio · First/last frames"
     }
   },
   "uiSchema": {
     "modelSelector": {
       "label": "Model & Tier",
-      "familyLabel": "Seedance 2 / 2.5 · MiniMax H3",
-      "familyDescription": "Per-second / per-call tiers, up to 30s and 4K Ultra HD",
+      "familyLabel": "Seedance 2.0 / 2.5 · Wan 3 / 4",
+      "familyDescription": "Up to 45 seconds and 4K; first/last frames in Wan 4",
       "facets": {
-        "tier": { "label": "Tier" },
-        "resolution": { "label": "Resolution" }
+        "tier": {
+          "label": "Tier"
+        },
+        "resolution": {
+          "label": "Resolution"
+        }
       },
       "facetOptions": {
         "tier": {
-          "sd2.5-pro": {
-            "label": "SD2.5 Pro",
-            "fullLabel": "Seedance 2.5 Pro Flagship",
-            "description": "480P–1080P · 4–30s · 30 imgs / 10 videos / 10 audios"
+          "seedance-2.5": {
+            "label": "SD 2.5",
+            "fullLabel": "Seedance 2.5",
+            "description": "480P–4K · 4–30s · 30 images / 10 videos / 10 audio"
           },
-          "sd2.5-max-c": {
-            "label": "SD2.5 Max",
-            "fullLabel": "Seedance 2.5 Max (Per-Call · No Face Limit)",
-            "description": "720P · Per-call · 4–30s · 30 imgs / 10 videos / 10 audios"
+          "seedance-2.5-flash": {
+            "label": "SD 2.5 Flash",
+            "fullLabel": "Seedance 2.5 Flash",
+            "description": "480P–720P · 4–30s · 10 images / 5 videos / 5 audio"
           },
-          "sd2.5-max-900-c": {
-            "label": "SD2.5 Max 900",
-            "fullLabel": "Seedance 2.5 Max 900 (Per-Call · No Face Limit)",
-            "description": "720P · Fixed 30s · Up to 10 imgs · No video/audio or FL2V"
+          "seedance-2.0": {
+            "label": "SD 2.0",
+            "fullLabel": "Seedance 2.0",
+            "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
           },
-          "sd2.5-pro-900-c": {
-            "label": "SD2.5 Pro 900",
-            "fullLabel": "Seedance 2.5 Pro 900 (Per-Call)",
-            "description": "720P · Fixed 30s · Up to 30 imgs · No video/audio or FL2V"
+          "seedance-2.0-fast": {
+            "label": "SD 2.0 Fast",
+            "fullLabel": "Seedance 2.0 Fast",
+            "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
           },
-          "sd2-pro": {
-            "label": "SD2 Pro",
-            "fullLabel": "Seedance 2 Pro Flagship",
-            "description": "480P–4K · 4–15s · 9 imgs / 3 videos / 3 audios"
+          "seedance-2.0-mini": {
+            "label": "SD 2.0 Mini",
+            "fullLabel": "Seedance 2.0 Mini",
+            "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
           },
-          "sd2-fast": {
-            "label": "SD2 Fast",
-            "fullLabel": "Seedance 2 Fast",
-            "description": "480P–720P · 5/10s · 9 imgs / 3 videos / 3 audios"
+          "wan-3": {
+            "label": "Wan 3",
+            "fullLabel": "Wan 3",
+            "description": "480P–1080P · 4–30s · 10 images / 5 videos / 5 audio"
           },
-          "sd2-mini": {
-            "label": "SD2 Mini",
-            "fullLabel": "Seedance 2 Mini",
-            "description": "480P–720P · 5/10s · 9 imgs / 3 videos / 3 audios"
-          },
-          "sd2-max-c": {
-            "label": "SD2 Max",
-            "fullLabel": "Seedance 2 Max (Per-Call · No Face Limit)",
-            "description": "720P · Per-call · 4–15s · 9 imgs / 3 videos / 3 audios"
-          },
-          "sd2-max-900-c": {
-            "label": "SD2 Max 900",
-            "fullLabel": "Seedance 2 Max 900 (Per-Call · No Face Limit)",
-            "description": "720P · Fixed 15s · Up to 9 imgs only"
-          },
-          "sd2-pro-900-c": {
-            "label": "SD2 Pro 900",
-            "fullLabel": "Seedance 2 Pro 900 (Per-Call)",
-            "description": "720P · Fixed 15s · Up to 9 imgs only"
-          },
-          "h3-standard": {
-            "label": "H3 Standard",
-            "fullLabel": "MiniMax H3 Standard",
-            "description": "768P–4K · 4–15s · Supports FL2V & reference media"
-          },
-          "h3-comic": {
-            "label": "H3 Comic",
-            "fullLabel": "MiniMax H3 Comic",
-            "description": "Anime/comic style · 768P / 2K / 4K · 4–15s"
-          },
-          "h3-lite": {
-            "label": "H3 Quantized",
-            "fullLabel": "MiniMax H3 Quantized",
-            "description": "768P high value · Up to 4 reference images"
+          "wan-4": {
+            "label": "Wan 4",
+            "fullLabel": "Wan 4",
+            "description": "480P–1080P · 2–45s · 50 images / 10 videos / 10 audio · First/last frames"
           }
         },
         "resolution": {
-          "480P": { "label": "480P" },
-          "720P": { "label": "720P" },
-          "768P": { "label": "768P" },
-          "1080P": { "label": "1080P" },
-          "2K": { "label": "2K" },
-          "4K": { "label": "4K" }
+          "480P": {
+            "label": "480P"
+          },
+          "720P": {
+            "label": "720P"
+          },
+          "1080P": {
+            "label": "1080P"
+          },
+          "4K": {
+            "label": "4K"
+          }
         }
       }
     },
@@ -244,22 +134,38 @@
             "description": "Guide generation with reference images / videos / audios; leave empty for pure text-to-video"
           },
           "first-last-frame": {
-            "label": "First & Last Frame (FL2V)",
-            "description": "Specify start and end frames to generate a transition video"
+            "label": "First / Last Frame",
+            "description": "Specify the starting frame and an optional ending frame"
           }
         }
       },
       "aspectRatio": {
         "label": "Aspect Ratio",
         "options": {
-          "16:9": { "label": "16:9", "description": "Landscape · Desktop & TV widescreen" },
-          "9:16": { "label": "9:16", "description": "Portrait · Short-form mobile video" },
-          "1:1": { "label": "1:1", "description": "Square · Social feed posts" },
-          "2:3": { "label": "2:3", "description": "Classic vertical frame" },
-          "3:2": { "label": "3:2", "description": "DSLR photography frame" },
-          "3:4": { "label": "3:4", "description": "Tablet & portrait social frame" },
-          "4:3": { "label": "4:3", "description": "Classic display ratio" },
-          "21:9": { "label": "21:9", "description": "Cinematic ultrawide" }
+          "16:9": {
+            "label": "16:9",
+            "description": "Landscape · Desktop & TV widescreen"
+          },
+          "9:16": {
+            "label": "9:16",
+            "description": "Portrait · Short-form mobile video"
+          },
+          "1:1": {
+            "label": "1:1",
+            "description": "Square · Social feed posts"
+          },
+          "3:4": {
+            "label": "3:4",
+            "description": "Tablet & portrait social frame"
+          },
+          "4:3": {
+            "label": "4:3",
+            "description": "Classic display ratio"
+          },
+          "21:9": {
+            "label": "21:9",
+            "description": "Cinematic ultrawide"
+          }
         }
       },
       "seconds": {
@@ -276,14 +182,15 @@
       },
       "multiImage": {
         "label": "Reference Images",
-        "hint": "Optional reference images to guide visual style and subjects; drag & drop supported.",
-        "requiredHint": "MiniMax H3 2K / 4K modes require at least 1 reference image."
+        "hint": "Optional reference images to guide visual style and subjects; drag & drop supported."
       },
       "multiVideo": {
-        "label": "Reference Videos"
+        "label": "Reference Videos",
+        "hint": "Wan 4: 2–30 seconds per clip, at most 30 seconds total per media type."
       },
       "multiAudio": {
-        "label": "Reference Audios"
+        "label": "Reference Audios",
+        "hint": "Wan 4: 2–30 seconds per clip, at most 30 seconds total per media type."
       },
       "prompt": {
         "label": "Prompt",

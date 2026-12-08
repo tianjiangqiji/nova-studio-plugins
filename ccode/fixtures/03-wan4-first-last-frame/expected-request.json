@@ -1,0 +1,14 @@
+{
+  "model": "wan-4",
+  "method": "POST",
+  "url": "https://upstream.test/v1/videos",
+  "body": {
+    "model": "wan-4",
+    "prompt": "人物从微笑转头望向远方",
+    "seconds": "6",
+    "aspect_ratio": "16:9",
+    "resolution": "1080P",
+    "input_reference": "https://host.test/api/nova/plugin-media/start.png",
+    "image_end": "https://host.test/api/nova/plugin-media/end.png"
+  }
+}
