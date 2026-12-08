@@ -35,13 +35,13 @@ my-plugin/
 
 | 目录 | 形态 | 说明 |
 | --- | --- | --- |
+| [`88api/`](88api/) | 极简双文件 | **赞助商包**（文本 + 图像 + 视频）：88API Token聚合平台，香港企业运营，提供高质量 DeepSeek 算力及主流多模型接入。[专属注册赠送额度](https://88api.net/register?aff=90gU) · [API 请求地址](https://api.88api.net)。 |
+| [`infistar/`](infistar/) | 单文件供应商 | **赞助商包**（文本 + 图像）：Infistar（无限星河）网关，聚合 200+ 主流模型，预设 GPT-6.2 / Claude 5.5 / Gemini 4 / Grok / DeepSeek / Qwen / GLM，以及 GPT Image 2.6 / Nano Banana 2.1 / Grok Imagine / Seedream 生图模型。 |
+| [`orcarouter/`](orcarouter/) | 单文件供应商 | **官方内置赞助商包**（文本 + 图像），随 Nova Studio Docker 镜像分发。[推荐注册 / 获取 Key](https://www.orcarouter.ai/ref/ref_e5d3f1237deee083dd71)。 |
 | [`_template-provider/`](_template-provider/) | 单文件供应商 | **内置/赞助商文本+图像模板**。仅含一个 `manifest.json`，含预设模型与 `modelRules` 示例。 |
 | [`_template-video/`](_template-video/) | 极简双文件 | **官方推荐视频模板**。基于 JS 纯函数驱动，自动推导 UI，复制它开始开发。 |
 | [`sora/`](sora/) | 极简双文件 | **OpenAI Sora 实战插件**。标准 JS 驱动，包含完整 fixtures。 |
 | [`ccode/`](ccode/) | 极简双文件 | **官方内置插件包**（文本 + 图像 + 视频三合一），随 Nova Studio Docker 镜像分发。 |
-| [`orcarouter/`](orcarouter/) | 单文件供应商 | **官方内置赞助商包**（文本 + 图像），随 Nova Studio Docker 镜像分发。 |
-| [`88api/`](88api/) | 极简双文件 | **赞助商包**（文本 + 图像 + 视频）：88API 网关，预设 GPT / Claude / Gemini / Grok、GPT Image / Nano Banana / Grok Imagine，以及 17 个视频模型（Seedance、可灵、MiniMax H3、MAGI-2、Grok、Gemini Omni、万相）。 |
-| [`infistar/`](infistar/) | 单文件供应商 | **赞助商包**（文本 + 图像）：Infistar（无限星河）网关，聚合 200+ 主流模型，预设 GPT-6.2 / Claude 5.5 / Gemini 4 / Grok / DeepSeek / Qwen / GLM，以及 GPT Image 2.6 / Nano Banana 2.1 / Grok Imagine / Seedream 生图模型。 |
 | [`_example-video/`](_example-video/) | 三 JSON 声明式 | 经典声明式模板（兼容原有规范）。 |
 
 > 以 `_` 开头的目录在宿主扫描时会自动跳过，因此可以将整个仓库直接克隆到 `backend/plugins/` 下。

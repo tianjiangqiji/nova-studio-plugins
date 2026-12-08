@@ -2,7 +2,7 @@
   "apiVersion": 1,
   "id": "infistar",
   "name": "Infistar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "provider",
   "capabilities": ["text", "image"],
   "description": "一站式多模型 API 聚合平台，一个 Key 调用 200+ 主流文本与生图模型",
@@ -20,6 +20,7 @@
     "hosts": ["infistar.cc"]
   },
   "sponsor": {
+    "priority": -2,
     "badge": "赞助商",
     "summary": "Infistar（无限星河）是兼容 OpenAI、Anthropic 与 Google Gemini 原生协议的统一大模型 API 网关，聚合 GPT-6.2、Claude Opus / Sonnet 5.5、Gemini 4、Grok、DeepSeek、Qwen、GLM、Kimi 等 200+ 文本模型，以及 GPT Image 2.6、Gemini Nano Banana 2.1 / 3 Pro Image、Grok Imagine、豆包 Seedream 等生图模型。",
     "highlights": [

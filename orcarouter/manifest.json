@@ -2,7 +2,7 @@
   "apiVersion": 1,
   "id": "orcarouter",
   "name": "OrcaRouter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "provider",
   "capabilities": ["text", "image"],
   "description": "多模型 API 路由网关，聚合 200+ 模型并提供多款免费大模型",
@@ -20,6 +20,7 @@
     "hosts": ["api.orcarouter.ai"]
   },
   "sponsor": {
+    "priority": -1,
     "badge": "赞助商",
     "summary": "OrcaRouter 聚合 OpenAI、Anthropic、Google Gemini、DeepSeek、Qwen、Grok 等 200+ 主流模型，支持智能路由与多款免费大模型池（orcarouter/free、DeepSeek、GLM 等）。",
     "highlights": [

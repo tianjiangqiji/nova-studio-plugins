@@ -1,15 +1,15 @@
 {
   "apiVersion": 1,
   "id": "88api",
-  "name": "88API",
-  "version": "1.0.0",
+  "name": "88API Token聚合平台",
+  "version": "1.0.1",
   "kind": "provider",
   "capabilities": [
     "text",
     "image",
     "video"
   ],
-  "description": "一站式大模型 API 网关，GPT / Claude / Gemini / Grok、主流生图与视频模型一个 Key 全部调用",
+  "description": "香港企业运营的一站式多模型 API 平台，统一接入文本、图片、语音与视频模型",
   "author": "88API",
   "homepage": "https://88api.net/register?aff=90gU",
   "outputs": [
@@ -30,17 +30,18 @@
     ]
   },
   "sponsor": {
+    "priority": -3,
     "badge": "赞助商",
-    "summary": "88API 是兼容 OpenAI、Anthropic、Google Gemini 原生协议的统一网关，覆盖 GPT-6.2、Claude Opus / Sonnet 5.5、Gemini 4、Grok、DeepSeek、Qwen、Kimi、GLM 等文本模型，以及 GPT Image 2.6、Gemini Nano Banana 2.1、Grok Imagine 2.0、Seedream 5.5 等生图模型；视频支持 Seedance 2.0 / 2.5、可灵 Kling 3.0 / 4.0、MiniMax H3 / H3 EVO、MAGI-2、Grok Imagine Video、Gemini Omni、通义万相 Wan 3.0。",
+    "summary": "感谢 88API Token聚合平台赞助本项目！88API 是一家由香港企业运营、主要面向开发者、创作者与 AI 应用用户的一站式多模型 API 平台，通过统一接口接入文本、图片、语音和视频模型，覆盖 AI 编程、智能翻译、内容创作、配音、图像生成与视频生成等常见工作流。",
     "highlights": [
-      "原生多协议：OpenAI Responses / Chat Completions、Anthropic Messages、Gemini generateContent 都能直接用",
-      "生图预设涵盖 GPT Image 2 ~ 2.6、Gemini 3 Pro Image / Nano Banana 2.1（最高 4K）与 Grok Imagine 2.0",
-      "视频插件内置 17 个视频模型，支持文生、首尾帧和参考图 / 视频 / 音频，最长 30 秒、最高 4K",
+      "提供高质量 DeepSeek 算力，统一接入主流文本、图像、语音与视频模型",
+      "兼容 OpenAI Responses / Chat Completions、Anthropic Messages 与 Gemini generateContent 原生协议",
+      "支持国际主流付款方式，可提供发票与企业级稳定服务",
       "按量计费，控制台可按模型分组创建令牌；视频请用「视频模型」分组的令牌"
     ],
     "perks": {
-      "title": "获取 API Key",
-      "description": "通过入口注册 88API 后在「令牌」页面创建 API Key，分组选要用的模型所在分组（或自动分组），填到这里即可使用",
+      "title": "专属注册赠送额度",
+      "description": "通过此链接注册可获取专属赠送额度。在「令牌」页面创建 API Key，选择所需模型分组（或自动分组），填入即可使用",
       "url": "https://88api.net/register?aff=90gU"
     },
     "links": [
