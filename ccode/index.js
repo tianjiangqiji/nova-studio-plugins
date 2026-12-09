@@ -54,7 +54,7 @@ function buildSubmit(ctx) {
   };
 
   if (fields.mode === 'first-last-frame') {
-    if (model !== 'wan-4') throw new Error('仅 Wan 4 支持首尾帧');
+    if (model !== 'wan-4') throw new Error('仅 Wan 4 (HappyWan) 支持首尾帧');
     if (!media.firstFrame?.[0]) throw new Error('请提供首帧');
     body.input_reference = media.firstFrame[0];
     if (media.lastFrame?.[0]) body.image_end = media.lastFrame[0];

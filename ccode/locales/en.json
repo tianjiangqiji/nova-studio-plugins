@@ -6,11 +6,11 @@
   },
   "sponsor": {
     "badge": "Nova Official",
-    "summary": "Official self-hosted high-value API relay. Unified platform for text (GPT-6.2 / Gemini 3.8 / DeepSeek / Claude), image (GPT-Image 2–2.6 / Gemini Nano Banana 2.1 / Grok Imagine 2.0), and Seedance 2.0 / 2.5 / Wan 3 / 4 video generation.",
+    "summary": "Official self-hosted high-value API relay. Unified platform for text (GPT-6.2 / Gemini 3.8 / DeepSeek / Claude), image (GPT-Image 2–2.6 / Gemini Nano Banana 2.1 & 3 / Grok Imagine 2.0), and Seedance 2.0 / 2.5 / Wan 3 / Wan 4 (HappyWan) video generation.",
     "highlights": [
       "Multi-protocol support: OpenAI, Google Gemini, Anthropic, Grok",
-      "Image presets include GPT-Image 2.6, Gemini Nano Banana 2.1, and Grok Imagine 2.0 (up to 5 reference images)",
-      "Built-in video models: Seedance 2.0 / 2.5 and Wan 3 / 4, up to 45s and 50 reference images."
+      "Image presets include GPT-Image 2.6, Gemini Nano Banana 3 (up to 8K, multi-layer, SVG & lossless upscale), and Grok Imagine 2.0 (up to 5 reference images)",
+      "Built-in video models: Seedance 2.0 / 2.5 and Wan 3 / Wan 4 (HappyWan), up to 45s and 50 reference images."
     ],
     "perks": {
       "title": "Console Token",
@@ -53,8 +53,8 @@
       "description": "480P–1080P · 4–30s · 10 images / 5 videos / 5 audio"
     },
     "wan-4": {
-      "name": "Wan 4",
-      "shortName": "Wan 4",
+      "name": "Wan 4 (HappyWan)",
+      "shortName": "Wan 4 (HappyWan)",
       "description": "480P–1080P · 2–45s · 50 images / 10 videos / 10 audio · First/last frames"
     }
   },
@@ -62,7 +62,7 @@
     "modelSelector": {
       "label": "Model & Tier",
       "familyLabel": "Seedance 2.0 / 2.5 · Wan 3 / 4",
-      "familyDescription": "Up to 45 seconds and 4K; first/last frames in Wan 4",
+      "familyDescription": "Up to 45 seconds and 4K; first/last frames in Wan 4 (HappyWan)",
       "facets": {
         "tier": {
           "label": "Tier"
@@ -104,8 +104,8 @@
             "description": "480P–1080P · 4–30s · 10 images / 5 videos / 5 audio"
           },
           "wan-4": {
-            "label": "Wan 4",
-            "fullLabel": "Wan 4",
+            "label": "Wan 4 (HappyWan)",
+            "fullLabel": "Wan 4 (HappyWan)",
             "description": "480P–1080P · 2–45s · 50 images / 10 videos / 10 audio · First/last frames"
           }
         },
@@ -186,11 +186,11 @@
       },
       "multiVideo": {
         "label": "Reference Videos",
-        "hint": "Wan 4: 2–30 seconds per clip, at most 30 seconds total per media type."
+        "hint": "Wan 4 (HappyWan): 2–30 seconds per clip, at most 30 seconds total per media type."
       },
       "multiAudio": {
         "label": "Reference Audios",
-        "hint": "Wan 4: 2–30 seconds per clip, at most 30 seconds total per media type."
+        "hint": "Wan 4 (HappyWan): 2–30 seconds per clip, at most 30 seconds total per media type."
       },
       "prompt": {
         "label": "Prompt",

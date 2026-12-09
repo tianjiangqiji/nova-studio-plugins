@@ -21,7 +21,7 @@
   "modelSelector": {
     "label": "模型与档位",
     "familyLabel": "Seedance 2.0 / 2.5 · Wan 3 / 4",
-    "familyDescription": "最高 45 秒与 4K，Wan 4 支持首尾帧",
+    "familyDescription": "最高 45 秒与 4K，Wan 4 (HappyWan) 支持首尾帧",
     "facets": [
       {
         "key": "tier",
@@ -77,8 +77,8 @@
         },
         {
           "value": "wan-4",
-          "label": "Wan 4",
-          "fullLabel": "Wan 4",
+          "label": "Wan 4 (HappyWan)",
+          "fullLabel": "Wan 4 (HappyWan)",
           "description": "480P–1080P · 2–45 秒 · 50 图 / 10 视频 / 10 音频 · 首尾帧"
         }
       ],
@@ -351,7 +351,7 @@
         "maxSeconds": 30,
         "maxTotalSeconds": 30
       },
-      "hint": "Wan 4 每段 2–30 秒，各自合计 ≤30 秒"
+      "hint": "Wan 4 (HappyWan) 每段 2–30 秒，各自合计 ≤30 秒"
     },
     {
       "key": "multiAudio",
@@ -388,7 +388,7 @@
         "maxSeconds": 30,
         "maxTotalSeconds": 30
       },
-      "hint": "Wan 4 每段 2–30 秒，各自合计 ≤30 秒"
+      "hint": "Wan 4 (HappyWan) 每段 2–30 秒，各自合计 ≤30 秒"
     },
     {
       "key": "prompt",
