@@ -56,6 +56,9 @@ my-plugin/
 ```
 
 ### UI 是如何兼容的？新模式怎么扩展？
+
+随机种子、分镜、关键帧、历史任务续写、样片转正和尾帧链接的配置见[可选视频高级功能](../README.zh-CN.md#可选视频高级功能)。控件写入 `features.customControls`，转正配置写入 `features.upgrade`。
+
 - **零前端修改**：后端加载时，若未发现手写的 `ui.schema.json`，会自动依据 `manifest.json` 生成合规的 `PluginUiSchema`，前端宿主无缝渲染。
 - **扩展新模式（如运镜控制、光影风格、首尾帧等）**：
   在 `features.customControls` 中声明控件即可，例如：

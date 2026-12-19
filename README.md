@@ -41,7 +41,7 @@ my-plugin/
 | [`_template-provider/`](_template-provider/) | Single-File Provider | **Built-in / sponsor provider template** (`text` & `image`). Single `manifest.json` with sponsor banner & `modelRules`. |
 | [`_template-video/`](_template-video/) | Two-File Driver | **Official recommended video template**. Pure JS driver, auto UI synthesis. Copy it to start. |
 | [`sora/`](sora/) | Two-File Driver | **OpenAI Sora production plugin**. Clean JS driver with full fixtures. |
-| [`ccode/`](ccode/) | Two-File Driver | **Official built-in pack** (text + image + video). Ships inside the Nova Studio Docker image. |
+| [`ccode/`](ccode/) | JS driver with explicit UI schema | **Ccode 2.2.0** supports text, images and 14 video models. Includes timelines, task-based extensions and draft upgrades. |
 | [`_example-video/`](_example-video/) | Declarative | Classic 3-JSON declarative template. |
 
 > Directories prefixed with `_` are automatically ignored by the host during scanning.
@@ -138,6 +138,43 @@ From that table alone the host works out which model ID to submit, which resolut
 is picked, and where to land a value that stopped existing after switching tiers. In the example above
 Lite has no 1080P, so selecting Lite leaves a single resolution option which then hides itself — none
 of that requires you to write a condition.
+
+## Optional advanced video controls
+
+Upgrade both the OSS frontend and backend before installing Ccode 2.2.0. These extensions use `apiVersion: 1`, but older hosts reject unknown field types. Existing plugins can keep their current schemas.
+
+Add controls to `manifest.json` under `features.customControls`, or use `fields` in an explicit `ui.schema.json`. Set `advanced: true` to group switches, selectors or text inputs in the advanced panel. The first regular `textarea` is the main prompt. The host validates visible fields and passes their values to `ctx.fields`.
+
+```json
+[
+  { "key": "seed", "label": "Seed", "type": "integer", "min": 0, "max": 2147483647 },
+  { "key": "sound", "label": "Generate audio", "type": "switch", "advanced": true, "default": true },
+  { "key": "soundPrompt", "label": "Sound effects", "type": "textarea", "advanced": true, "showIf": { "sound": [true] } },
+  { "key": "layout", "label": "Shot layout", "type": "select", "advanced": true, "default": "single",
+    "options": [{ "value": "single", "label": "Single" }, { "value": "cuts", "label": "Scenes" }, { "value": "timeline", "label": "Keyframes" }] },
+  { "key": "shots", "label": "Scene", "type": "scenes", "min": 4, "max": 30, "maxCount": 10, "required": true, "showIf": { "layout": ["cuts"] } },
+  { "key": "frames", "label": "Keyframe", "type": "keyframes", "durationField": "seconds", "required": true, "showIf": { "layout": ["timeline"] } }
+]
+```
+
+- `integer` keeps zero and omits an empty optional value. `scenes` and `keyframes` both supply ordered `{ prompt, time }[]` entries. Scene times are integer durations in seconds. Keyframe times are nonnegative, strictly increasing and below the value of `durationField`. Map `time` to the upstream duration or timestamp in the driver.
+- `showIf` includes a field and `hideIf` excludes it. A condition matches when every key matches one of its listed values. Matching `rules` apply in order and can override `required`, `maxLength`, media `maxCount`, `extensions`, `maxBytes` or `durationLimit`. For example, `{"when":{"tier":["short"]},"durationLimit":{"minSeconds":3,"maxSeconds":30}}` limits individual clips. Add `maxTotalSeconds` for a slot-wide cap. A prompt rule can use `"$media.lastFrame": [0]` to detect an empty last-frame slot.
+- A `task-id` field accepts a manual ID or a completed result from the same plugin and model. Return the upstream `taskId` on each eligible asset. Set `lastFrameUrl` to an HTTP or HTTPS image URL for a last-frame link.
+- Declare `upgrade` in the schema or `features.upgrade` in a two-file plugin. `when` selects eligible drafts, `target` overrides facets, and `idField` must name a `text` field visible at the target. `carryFields` selects the original fields to keep alongside target defaults. Return `draftTaskId` on the asset and optionally `upgradeExpiresAt` as an ISO date or Unix timestamp in seconds or milliseconds. Otherwise the host adds `validHours` to the completion time. The host requests confirmation and checks local history for pending or successful upgrades. The upstream enforces expiry and single use.
+
+```json
+{
+  "upgrade": {
+    "when": { "resolution": ["480P"] },
+    "target": { "resolution": "1080P" },
+    "idField": "draftTaskId",
+    "carryFields": ["prompt", "seconds", "aspectRatio"],
+    "validHours": 168
+  }
+}
+```
+
+Read `ctx.fields.draftTaskId` in `buildSubmit` and send only the parameters required by the upgrade endpoint. Declarative plugins can map the same asset properties to response paths in `provider.json` under `poll.result.assets[]`. See the [Ccode schema](ccode/ui.schema.json) and [driver](ccode/index.js) for a complete example.
 
 ## Verification: confirm the plugin is right without spending credits
 

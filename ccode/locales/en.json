@@ -6,11 +6,11 @@
   },
   "sponsor": {
     "badge": "Nova Official",
-    "summary": "Official self-hosted high-value API relay. Unified platform for text (GPT-6.2 / Gemini 3.8 / DeepSeek / Claude), image (GPT-Image 2–2.6 / Gemini Nano Banana 2.1 & 3 / Grok Imagine 2.0), and Seedance 2.0 / 2.5 / Wan 3 / Wan 4 (HappyWan) video generation.",
+    "summary": "Official self-hosted high-value API relay. Unified platform for text (GPT-6.3 Astra, 6.2 Sol / Gemini 3.8 / DeepSeek / Claude), image (GPT-Image 2–2.6 / Gemini Nano Banana 2.1 & 3 / Grok Imagine 2.0), and 14 video models including Seedance, Wan, Muse and Kling.",
     "highlights": [
       "Multi-protocol support: OpenAI, Google Gemini, Anthropic, Grok",
       "Image presets include GPT-Image 2.6, Gemini Nano Banana 3 (up to 8K, multi-layer, SVG & lossless upscale), and Grok Imagine 2.0 (up to 5 reference images)",
-      "Built-in video models: Seedance 2.0 / 2.5 and Wan 3 / Wan 4 (HappyWan), up to 45s and 50 reference images."
+      "Video generation with first/last frames and multimodal references, up to 60s and 50 reference images."
     ],
     "perks": {
       "title": "Console Token",
@@ -40,12 +40,12 @@
     "seedance-2.0-fast": {
       "name": "Seedance 2.0 Fast",
       "shortName": "SD 2.0 Fast",
-      "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
+      "description": "480P–720P · 4–15s · 9 images / 3 videos / 3 audio"
     },
     "seedance-2.0-mini": {
       "name": "Seedance 2.0 Mini",
       "shortName": "SD 2.0 Mini",
-      "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
+      "description": "480P–720P · 4–15s · 9 images / 3 videos / 3 audio"
     },
     "wan-3": {
       "name": "Wan 3",
@@ -55,14 +55,49 @@
     "wan-4": {
       "name": "Wan 4 (HappyWan)",
       "shortName": "Wan 4 (HappyWan)",
-      "description": "480P–1080P · 2–45s · 50 images / 10 videos / 10 audio · First/last frames"
+      "description": "480P–1080P · 4–45s · 50 images / 10 videos / 10 audio · First/last frames"
+    },
+    "minimax-h3": {
+      "name": "MiniMax H3",
+      "shortName": "H3",
+      "description": "480P–1440P · 3–15s · 9 images / 3 audio"
+    },
+    "muse-video": {
+      "name": "Muse Video",
+      "shortName": "Muse Video",
+      "description": "720P–1080P · 1–30s · 20 images / 5 videos / 5 audio"
+    },
+    "magi2": {
+      "name": "MAGI 2",
+      "shortName": "MAGI 2",
+      "description": "1080P · 4–30s · 10 images / 5 videos / 5 audio"
+    },
+    "gemini-omni-1.2-flash": {
+      "name": "Omni 1.2 Flash",
+      "shortName": "Omni 1.2 Flash",
+      "description": "360P–4K · 3–15s · 7 images · First frame"
+    },
+    "grok-imagine-video-1.5": {
+      "name": "Grok Imagine Video 1.5",
+      "shortName": "Grok 1.5",
+      "description": "480P–1080P · 1–15s · 14 images · First/last frames · 1080P text or first frame only"
+    },
+    "kling-4.5": {
+      "name": "Kling 4.5",
+      "shortName": "Kling 4.5",
+      "description": "480P–1080P · 4–45s · First/last frames"
+    },
+    "pixverse-v7": {
+      "name": "PixVerse V7",
+      "shortName": "PixVerse V7",
+      "description": "480P–2K · 4–60s · 30 images / 5 videos / 5 audio · First frame"
     }
   },
   "uiSchema": {
     "modelSelector": {
       "label": "Model & Tier",
-      "familyLabel": "Seedance 2.0 / 2.5 · Wan 3 / 4",
-      "familyDescription": "Up to 45 seconds and 4K; first/last frames in Wan 4 (HappyWan)",
+      "familyLabel": "Ccode Video",
+      "familyDescription": "14 models · 1–60 seconds · up to 4K",
       "facets": {
         "tier": {
           "label": "Tier"
@@ -91,12 +126,12 @@
           "seedance-2.0-fast": {
             "label": "SD 2.0 Fast",
             "fullLabel": "Seedance 2.0 Fast",
-            "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
+            "description": "480P–720P · 4–15s · 9 images / 3 videos / 3 audio"
           },
           "seedance-2.0-mini": {
             "label": "SD 2.0 Mini",
             "fullLabel": "Seedance 2.0 Mini",
-            "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
+            "description": "480P–720P · 4–15s · 9 images / 3 videos / 3 audio"
           },
           "wan-3": {
             "label": "Wan 3",
@@ -106,7 +141,42 @@
           "wan-4": {
             "label": "Wan 4 (HappyWan)",
             "fullLabel": "Wan 4 (HappyWan)",
-            "description": "480P–1080P · 2–45s · 50 images / 10 videos / 10 audio · First/last frames"
+            "description": "480P–1080P · 4–45s · 50 images / 10 videos / 10 audio · First/last frames"
+          },
+          "minimax-h3": {
+            "label": "H3",
+            "fullLabel": "MiniMax H3",
+            "description": "480P–1440P · 3–15s · 9 images / 3 audio"
+          },
+          "muse-video": {
+            "label": "Muse Video",
+            "fullLabel": "Muse Video",
+            "description": "720P–1080P · 1–30s · 20 images / 5 videos / 5 audio"
+          },
+          "magi2": {
+            "label": "MAGI 2",
+            "fullLabel": "MAGI 2",
+            "description": "1080P · 4–30s · 10 images / 5 videos / 5 audio"
+          },
+          "gemini-omni-1.2-flash": {
+            "label": "Omni 1.2 Flash",
+            "fullLabel": "Omni 1.2 Flash",
+            "description": "360P–4K · 3–15s · 7 images · First frame"
+          },
+          "grok-imagine-video-1.5": {
+            "label": "Grok 1.5",
+            "fullLabel": "Grok Imagine Video 1.5",
+            "description": "480P–1080P · 1–15s · 14 images · First/last frames · 1080P text or first frame only"
+          },
+          "kling-4.5": {
+            "label": "Kling 4.5",
+            "fullLabel": "Kling 4.5",
+            "description": "480P–1080P · 4–45s · First/last frames"
+          },
+          "pixverse-v7": {
+            "label": "PixVerse V7",
+            "fullLabel": "PixVerse V7",
+            "description": "480P–2K · 4–60s · 30 images / 5 videos / 5 audio · First frame"
           }
         },
         "resolution": {
@@ -126,6 +196,24 @@
       }
     },
     "fields": {
+      "style": { "label": "Performance style", "options": {
+        "1": { "label": "1 · Subtle expressions" }, "2": { "label": "2 · Subtle expressions" },
+        "3": { "label": "3 · Dynamic action" }, "4": { "label": "4 · Dynamic action" }
+      } },
+      "seed": { "label": "Seed", "placeholder": "Random if empty, 0–2147483647" },
+      "negativePrompt": { "label": "Negative prompt", "placeholder": "Describe what to avoid" },
+      "extendSource": { "label": "Extend from", "options": { "upload": { "label": "Uploaded video" }, "task": { "label": "Previous task" } } },
+      "previousTaskId": { "label": "Source task ID", "placeholder": "Select a previous task or enter its upstream ID" },
+      "arrangement": { "label": "Shot layout", "options": {
+        "single": { "label": "Single shot" }, "scenes": { "label": "Multiple scenes" }, "keyframes": { "label": "Keyframe timeline" }
+      } },
+      "scenes": { "label": "Scene" },
+      "keyframes": { "label": "Keyframe" },
+      "generateAudio": { "label": "Generate synchronized audio" },
+      "audioPrompt": { "label": "Audio prompt", "placeholder": "Describe ambience and sound effects" },
+      "watermark": { "label": "Add watermark" },
+      "returnLastFrame": { "label": "Return last frame" },
+      "draftTaskId": { "label": "Draft ID" },
       "mode": {
         "label": "Generation Mode",
         "options": {
@@ -136,6 +224,15 @@
           "first-last-frame": {
             "label": "First / Last Frame",
             "description": "Specify the starting frame and an optional ending frame"
+          },
+          "first-frame": {
+            "label": "First frame"
+          },
+          "edit": {
+            "label": "Video edit"
+          },
+          "extend": {
+            "label": "Video extension"
           }
         }
       },
@@ -185,12 +282,10 @@
         "hint": "Optional reference images to guide visual style and subjects; drag & drop supported."
       },
       "multiVideo": {
-        "label": "Reference Videos",
-        "hint": "Wan 4 (HappyWan): 2–30 seconds per clip, at most 30 seconds total per media type."
+        "label": "Reference Videos"
       },
       "multiAudio": {
-        "label": "Reference Audios",
-        "hint": "Wan 4 (HappyWan): 2–30 seconds per clip, at most 30 seconds total per media type."
+        "label": "Reference Audios"
       },
       "prompt": {
         "label": "Prompt",

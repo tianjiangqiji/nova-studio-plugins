@@ -1,6 +1,13 @@
 {
   "apiVersion": 1,
   "priceQuantityField": "seconds",
+  "upgrade": {
+    "when": { "tier": ["kling-4.5"], "resolution": ["480P"] },
+    "target": { "resolution": "1080P" },
+    "idField": "draftTaskId",
+    "carryFields": ["prompt", "seconds", "aspectRatio", "watermark", "returnLastFrame"],
+    "validHours": 168
+  },
   "layout": {
     "toolbar": [
       "$model",
@@ -20,8 +27,8 @@
   },
   "modelSelector": {
     "label": "模型与档位",
-    "familyLabel": "Seedance 2.0 / 2.5 · Wan 3 / 4",
-    "familyDescription": "最高 45 秒与 4K，Wan 4 (HappyWan) 支持首尾帧",
+    "familyLabel": "Ccode Video",
+    "familyDescription": "14 个模型 · 1–60 秒 · 最高 4K",
     "facets": [
       {
         "key": "tier",
@@ -61,13 +68,13 @@
           "value": "seedance-2.0-fast",
           "label": "SD 2.0 Fast",
           "fullLabel": "Seedance 2.0 Fast",
-          "description": "480P–4K · 4–15 秒 · 9 图 / 3 视频 / 3 音频"
+          "description": "480P–720P · 4–15 秒 · 9 图 / 3 视频 / 3 音频"
         },
         {
           "value": "seedance-2.0-mini",
           "label": "SD 2.0 Mini",
           "fullLabel": "Seedance 2.0 Mini",
-          "description": "480P–4K · 4–15 秒 · 9 图 / 3 视频 / 3 音频"
+          "description": "480P–720P · 4–15 秒 · 9 图 / 3 视频 / 3 音频"
         },
         {
           "value": "wan-3",
@@ -79,10 +86,56 @@
           "value": "wan-4",
           "label": "Wan 4 (HappyWan)",
           "fullLabel": "Wan 4 (HappyWan)",
-          "description": "480P–1080P · 2–45 秒 · 50 图 / 10 视频 / 10 音频 · 首尾帧"
+          "description": "480P–1080P · 4–45 秒 · 50 图 / 10 视频 / 10 音频 · 首尾帧"
+        },
+        {
+          "value": "minimax-h3",
+          "label": "H3",
+          "fullLabel": "MiniMax H3",
+          "description": "480P–1440P · 3–15 秒 · 9 图 / 3 音频"
+        },
+        {
+          "value": "muse-video",
+          "label": "Muse Video",
+          "fullLabel": "Muse Video",
+          "description": "720P–1080P · 1–30 秒 · 20 图 / 5 视频 / 5 音频"
+        },
+        {
+          "value": "magi2",
+          "label": "MAGI 2",
+          "fullLabel": "MAGI 2",
+          "description": "1080P · 4–30 秒 · 10 图 / 5 视频 / 5 音频"
+        },
+        {
+          "value": "gemini-omni-1.2-flash",
+          "label": "Omni 1.2 Flash",
+          "fullLabel": "Omni 1.2 Flash",
+          "description": "360P–4K · 3–15 秒 · 7 图 · 首帧"
+        },
+        {
+          "value": "grok-imagine-video-1.5",
+          "label": "Grok 1.5",
+          "fullLabel": "Grok Imagine Video 1.5",
+          "description": "480P–1080P · 1–15 秒 · 14 图 · 首尾帧 · 1080P 仅限文本或单首帧"
+        },
+        {
+          "value": "kling-4.5",
+          "label": "可灵 4.5",
+          "fullLabel": "可灵 4.5",
+          "description": "480P–1080P · 4–45 秒 · 首尾帧"
+        },
+        {
+          "value": "pixverse-v7",
+          "label": "PixVerse V7",
+          "fullLabel": "PixVerse V7",
+          "description": "480P–2K · 4–60 秒 · 30 图 / 5 视频 / 5 音频 · 首帧"
         }
       ],
       "resolution": [
+        {
+          "value": "360P",
+          "label": "360P"
+        },
         {
           "value": "480P",
           "label": "480P"
@@ -92,8 +145,24 @@
           "label": "720P"
         },
         {
+          "value": "768P",
+          "label": "768P"
+        },
+        {
           "value": "1080P",
           "label": "1080P"
+        },
+        {
+          "value": "1088P",
+          "label": "1088P"
+        },
+        {
+          "value": "1440P",
+          "label": "1440P"
+        },
+        {
+          "value": "2K",
+          "label": "2K"
         },
         {
           "value": "4K",
@@ -114,18 +183,34 @@
       {"model": "seedance-2.0", "tier": "seedance-2.0", "resolution": "4K"},
       {"model": "seedance-2.0-fast", "tier": "seedance-2.0-fast", "resolution": "480P"},
       {"model": "seedance-2.0-fast", "tier": "seedance-2.0-fast", "resolution": "720P"},
-      {"model": "seedance-2.0-fast", "tier": "seedance-2.0-fast", "resolution": "1080P"},
-      {"model": "seedance-2.0-fast", "tier": "seedance-2.0-fast", "resolution": "4K"},
       {"model": "seedance-2.0-mini", "tier": "seedance-2.0-mini", "resolution": "480P"},
       {"model": "seedance-2.0-mini", "tier": "seedance-2.0-mini", "resolution": "720P"},
-      {"model": "seedance-2.0-mini", "tier": "seedance-2.0-mini", "resolution": "1080P"},
-      {"model": "seedance-2.0-mini", "tier": "seedance-2.0-mini", "resolution": "4K"},
       {"model": "wan-3", "tier": "wan-3", "resolution": "480P"},
       {"model": "wan-3", "tier": "wan-3", "resolution": "720P"},
       {"model": "wan-3", "tier": "wan-3", "resolution": "1080P"},
       {"model": "wan-4", "tier": "wan-4", "resolution": "480P"},
       {"model": "wan-4", "tier": "wan-4", "resolution": "720P"},
-      {"model": "wan-4", "tier": "wan-4", "resolution": "1080P"}
+      {"model": "wan-4", "tier": "wan-4", "resolution": "1080P"},
+      {"model": "minimax-h3", "tier": "minimax-h3", "resolution": "480P"},
+      {"model": "minimax-h3", "tier": "minimax-h3", "resolution": "768P"},
+      {"model": "minimax-h3", "tier": "minimax-h3", "resolution": "1088P"},
+      {"model": "minimax-h3", "tier": "minimax-h3", "resolution": "1440P"},
+      {"model": "muse-video", "tier": "muse-video", "resolution": "720P"},
+      {"model": "muse-video", "tier": "muse-video", "resolution": "1080P"},
+      {"model": "magi2", "tier": "magi2", "resolution": "1080P"},
+      {"model": "gemini-omni-1.2-flash", "tier": "gemini-omni-1.2-flash", "resolution": "360P"},
+      {"model": "gemini-omni-1.2-flash", "tier": "gemini-omni-1.2-flash", "resolution": "720P"},
+      {"model": "gemini-omni-1.2-flash", "tier": "gemini-omni-1.2-flash", "resolution": "1080P"},
+      {"model": "gemini-omni-1.2-flash", "tier": "gemini-omni-1.2-flash", "resolution": "4K"},
+      {"model": "grok-imagine-video-1.5", "tier": "grok-imagine-video-1.5", "resolution": "480P"},
+      {"model": "grok-imagine-video-1.5", "tier": "grok-imagine-video-1.5", "resolution": "720P"},
+      {"model": "grok-imagine-video-1.5", "tier": "grok-imagine-video-1.5", "resolution": "1080P"},
+      {"model": "kling-4.5", "tier": "kling-4.5", "resolution": "480P"},
+      {"model": "kling-4.5", "tier": "kling-4.5", "resolution": "1080P"},
+      {"model": "pixverse-v7", "tier": "pixverse-v7", "resolution": "480P"},
+      {"model": "pixverse-v7", "tier": "pixverse-v7", "resolution": "720P"},
+      {"model": "pixverse-v7", "tier": "pixverse-v7", "resolution": "1080P"},
+      {"model": "pixverse-v7", "tier": "pixverse-v7", "resolution": "2K"}
     ]
   },
   "fields": [
@@ -148,7 +233,37 @@
           "description": "指定首帧与可选尾帧，生成过渡视频",
           "availableWhen": {
             "tier": [
-              "wan-4"
+              "wan-4",
+              "grok-imagine-video-1.5",
+              "kling-4.5"
+            ]
+          }
+        },
+        {
+          "value": "first-frame",
+          "label": "首帧",
+          "availableWhen": {
+            "tier": [
+              "gemini-omni-1.2-flash",
+              "pixverse-v7"
+            ]
+          }
+        },
+        {
+          "value": "edit",
+          "label": "视频编辑",
+          "availableWhen": {
+            "tier": [
+              "muse-video"
+            ]
+          }
+        },
+        {
+          "value": "extend",
+          "label": "视频续写",
+          "availableWhen": {
+            "tier": [
+              "muse-video"
             ]
           }
         }
@@ -175,27 +290,109 @@
         {
           "value": "1:1",
           "label": "1:1",
-          "description": "正方形 · 社交平台方图"
+          "description": "正方形 · 社交平台方图",
+          "availableWhen": {
+            "tier": [
+              "seedance-2.5",
+              "seedance-2.5-flash",
+              "seedance-2.0",
+              "seedance-2.0-fast",
+              "seedance-2.0-mini",
+              "wan-3",
+              "wan-4",
+              "muse-video",
+              "magi2",
+              "grok-imagine-video-1.5",
+              "kling-4.5",
+              "pixverse-v7"
+            ]
+          }
         },
         {
           "value": "3:4",
           "label": "3:4",
-          "description": "平板/社交竖屏"
+          "description": "平板/社交竖屏",
+          "availableWhen": {
+            "tier": [
+              "seedance-2.5",
+              "seedance-2.5-flash",
+              "seedance-2.0",
+              "seedance-2.0-fast",
+              "seedance-2.0-mini",
+              "wan-3",
+              "wan-4",
+              "muse-video",
+              "magi2",
+              "grok-imagine-video-1.5",
+              "kling-4.5",
+              "pixverse-v7"
+            ]
+          }
         },
         {
           "value": "4:3",
           "label": "4:3",
-          "description": "传统显示画幅"
+          "description": "传统显示画幅",
+          "availableWhen": {
+            "tier": [
+              "seedance-2.5",
+              "seedance-2.5-flash",
+              "seedance-2.0",
+              "seedance-2.0-fast",
+              "seedance-2.0-mini",
+              "wan-3",
+              "wan-4",
+              "muse-video",
+              "magi2",
+              "grok-imagine-video-1.5",
+              "kling-4.5",
+              "pixverse-v7"
+            ]
+          }
         },
         {
           "value": "21:9",
           "label": "21:9",
-          "description": "电影级超宽屏"
+          "description": "电影级超宽屏",
+          "availableWhen": {
+            "tier": [
+              "seedance-2.5",
+              "seedance-2.5-flash",
+              "seedance-2.0",
+              "seedance-2.0-fast",
+              "seedance-2.0-mini",
+              "wan-3",
+              "wan-4",
+              "muse-video",
+              "magi2",
+              "kling-4.5",
+              "pixverse-v7"
+            ]
+          }
+        },
+        {
+          "value": "3:2",
+          "label": "3:2",
+          "availableWhen": {
+            "tier": [
+              "grok-imagine-video-1.5"
+            ]
+          }
+        },
+        {
+          "value": "2:3",
+          "label": "2:3",
+          "availableWhen": {
+            "tier": [
+              "grok-imagine-video-1.5"
+            ]
+          }
         }
       ]
     },
     {
       "key": "seconds",
+      "hideIf": { "tier": ["muse-video"], "mode": ["multi-reference"], "arrangement": ["scenes"] },
       "type": "select-grid",
       "label": "视频时长",
       "icon": "clock",
@@ -203,50 +400,66 @@
       "suffix": "秒",
       "default": 5,
       "options": [
-        {"value": 2, "label": "2", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 3, "label": "3", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 4, "label": "4", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 5, "label": "5", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 6, "label": "6", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 7, "label": "7", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 8, "label": "8", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 9, "label": "9", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 10, "label": "10", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 11, "label": "11", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 12, "label": "12", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 13, "label": "13", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 14, "label": "14", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 15, "label": "15", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4"]}},
-        {"value": 16, "label": "16", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 17, "label": "17", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 18, "label": "18", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 19, "label": "19", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 20, "label": "20", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 21, "label": "21", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 22, "label": "22", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 23, "label": "23", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 24, "label": "24", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 25, "label": "25", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 26, "label": "26", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 27, "label": "27", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 28, "label": "28", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 29, "label": "29", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 30, "label": "30", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4"]}},
-        {"value": 31, "label": "31", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 32, "label": "32", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 33, "label": "33", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 34, "label": "34", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 35, "label": "35", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 36, "label": "36", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 37, "label": "37", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 38, "label": "38", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 39, "label": "39", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 40, "label": "40", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 41, "label": "41", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 42, "label": "42", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 43, "label": "43", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 44, "label": "44", "availableWhen": {"tier": ["wan-4"]}},
-        {"value": 45, "label": "45", "availableWhen": {"tier": ["wan-4"]}}
+        {"value": 1, "label": "1", "availableWhen": {"tier": ["muse-video", "grok-imagine-video-1.5"]}},
+        {"value": 2, "label": "2", "availableWhen": {"tier": ["muse-video", "grok-imagine-video-1.5"]}},
+        {"value": 3, "label": "3", "availableWhen": {"tier": ["minimax-h3", "muse-video", "gemini-omni-1.2-flash", "grok-imagine-video-1.5"]}},
+        {"value": 4, "label": "4", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 5, "label": "5", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 6, "label": "6", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 7, "label": "7", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 8, "label": "8", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 9, "label": "9", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 10, "label": "10", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 11, "label": "11", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 12, "label": "12", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 13, "label": "13", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 14, "label": "14", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 15, "label": "15", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini", "wan-3", "wan-4", "minimax-h3", "muse-video", "magi2", "gemini-omni-1.2-flash", "grok-imagine-video-1.5", "kling-4.5", "pixverse-v7"]}},
+        {"value": 16, "label": "16", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 17, "label": "17", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 18, "label": "18", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 19, "label": "19", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 20, "label": "20", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 21, "label": "21", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 22, "label": "22", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 23, "label": "23", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 24, "label": "24", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 25, "label": "25", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 26, "label": "26", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 27, "label": "27", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 28, "label": "28", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 29, "label": "29", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 30, "label": "30", "availableWhen": {"tier": ["seedance-2.5", "seedance-2.5-flash", "wan-3", "wan-4", "muse-video", "magi2", "kling-4.5", "pixverse-v7"]}},
+        {"value": 31, "label": "31", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 32, "label": "32", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 33, "label": "33", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 34, "label": "34", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 35, "label": "35", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 36, "label": "36", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 37, "label": "37", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 38, "label": "38", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 39, "label": "39", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 40, "label": "40", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 41, "label": "41", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 42, "label": "42", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 43, "label": "43", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 44, "label": "44", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 45, "label": "45", "availableWhen": {"tier": ["wan-4", "kling-4.5", "pixverse-v7"]}},
+        {"value": 46, "label": "46", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 47, "label": "47", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 48, "label": "48", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 49, "label": "49", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 50, "label": "50", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 51, "label": "51", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 52, "label": "52", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 53, "label": "53", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 54, "label": "54", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 55, "label": "55", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 56, "label": "56", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 57, "label": "57", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 58, "label": "58", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 59, "label": "59", "availableWhen": {"tier": ["pixverse-v7"]}},
+        {"value": 60, "label": "60", "availableWhen": {"tier": ["pixverse-v7"]}}
       ]
     },
     {
@@ -259,19 +472,27 @@
       "required": true,
       "showIf": {
         "mode": [
-          "first-last-frame"
+          "first-last-frame",
+          "first-frame"
         ]
       },
       "maxCount": {
         "byFacet": "tier",
         "values": {
-          "wan-4": 1
+          "wan-4": 1,
+          "gemini-omni-1.2-flash": 1,
+          "grok-imagine-video-1.5": 1,
+          "kling-4.5": 1,
+          "pixverse-v7": 1
         },
         "default": 0
       }
     },
     {
       "key": "lastFrame",
+      "rules": [
+        { "when": { "tier": ["grok-imagine-video-1.5"], "resolution": ["1080P"] }, "maxCount": 0 }
+      ],
       "type": "media",
       "kind": "images",
       "style": "frame",
@@ -285,13 +506,18 @@
       "maxCount": {
         "byFacet": "tier",
         "values": {
-          "wan-4": 1
+          "wan-4": 1,
+          "grok-imagine-video-1.5": 1,
+          "kling-4.5": 1
         },
         "default": 0
       }
     },
     {
       "key": "multiImage",
+      "rules": [
+        { "when": { "tier": ["grok-imagine-video-1.5"], "resolution": ["1080P"] }, "maxCount": 0 }
+      ],
       "type": "media",
       "kind": "images",
       "style": "thumbnail",
@@ -299,7 +525,9 @@
       "hint": "可选提供参考图片帮助控制画面风格与人物主体，可拖拽上传。",
       "showIf": {
         "mode": [
-          "multi-reference"
+          "multi-reference",
+          "edit",
+          "extend"
         ]
       },
       "maxCount": {
@@ -311,13 +539,27 @@
           "seedance-2.0-fast": 9,
           "seedance-2.0-mini": 9,
           "wan-3": 10,
-          "wan-4": 50
+          "wan-4": 50,
+          "minimax-h3": 9,
+          "muse-video": 20,
+          "magi2": 10,
+          "gemini-omni-1.2-flash": 7,
+          "grok-imagine-video-1.5": 14,
+          "pixverse-v7": 30
         },
         "default": 0
       }
     },
     {
       "key": "multiVideo",
+      "hideIf": { "mode": ["extend"], "extendSource": ["task"] },
+      "rules": [
+        { "when": { "tier": ["seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini"] }, "durationLimit": { "minSeconds": 2, "maxSeconds": 15, "maxTotalSeconds": 15 } },
+        { "when": { "tier": ["seedance-2.5", "seedance-2.5-flash"] }, "durationLimit": { "minSeconds": 2, "maxSeconds": 30, "maxTotalSeconds": 30 } },
+        { "when": { "tier": ["pixverse-v7"] }, "durationLimit": { "minSeconds": 3, "maxSeconds": 30 } },
+        { "when": { "tier": ["muse-video"] }, "extensions": ["mp4", "mov"], "maxBytes": 52428800 },
+        { "when": { "mode": ["extend"] }, "maxCount": 1 }
+      ],
       "type": "media",
       "kind": "videos",
       "style": "chip",
@@ -325,7 +567,9 @@
       "accent": "blue",
       "showIf": {
         "mode": [
-          "multi-reference"
+          "multi-reference",
+          "edit",
+          "extend"
         ]
       },
       "maxCount": {
@@ -337,7 +581,10 @@
           "seedance-2.0-fast": 3,
           "seedance-2.0-mini": 3,
           "wan-3": 5,
-          "wan-4": 10
+          "wan-4": 10,
+          "muse-video": 5,
+          "magi2": 5,
+          "pixverse-v7": 5
         },
         "default": 0
       },
@@ -351,10 +598,21 @@
         "maxSeconds": 30,
         "maxTotalSeconds": 30
       },
-      "hint": "Wan 4 (HappyWan) 每段 2–30 秒，各自合计 ≤30 秒"
+      "requiredIf": {
+        "mode": [
+          "edit",
+          "extend"
+        ]
+      }
     },
     {
       "key": "multiAudio",
+      "rules": [
+        { "when": { "tier": ["seedance-2.0", "seedance-2.0-fast", "seedance-2.0-mini"] }, "durationLimit": { "minSeconds": 2, "maxSeconds": 15, "maxTotalSeconds": 15 } },
+        { "when": { "tier": ["seedance-2.5", "seedance-2.5-flash"] }, "durationLimit": { "minSeconds": 2, "maxSeconds": 30, "maxTotalSeconds": 30 } },
+        { "when": { "tier": ["pixverse-v7"] }, "durationLimit": { "minSeconds": 3, "maxSeconds": 30 } },
+        { "when": { "tier": ["muse-video"] }, "extensions": ["mp3", "wav", "ogg", "flac", "m4a"] }
+      ],
       "type": "media",
       "kind": "audios",
       "style": "chip",
@@ -362,7 +620,9 @@
       "accent": "emerald",
       "showIf": {
         "mode": [
-          "multi-reference"
+          "multi-reference",
+          "edit",
+          "extend"
         ]
       },
       "maxCount": {
@@ -374,7 +634,11 @@
           "seedance-2.0-fast": 3,
           "seedance-2.0-mini": 3,
           "wan-3": 5,
-          "wan-4": 10
+          "wan-4": 10,
+          "minimax-h3": 3,
+          "muse-video": 5,
+          "magi2": 5,
+          "pixverse-v7": 5
         },
         "default": 0
       },
@@ -387,11 +651,17 @@
         "minSeconds": 2,
         "maxSeconds": 30,
         "maxTotalSeconds": 30
-      },
-      "hint": "Wan 4 (HappyWan) 每段 2–30 秒，各自合计 ≤30 秒"
+      }
     },
     {
       "key": "prompt",
+      "rules": [
+        { "when": { "tier": ["muse-video"] }, "maxLength": 32000 },
+        { "when": { "tier": ["muse-video"], "mode": ["multi-reference"], "arrangement": ["scenes"] }, "required": false },
+        { "when": { "tier": ["kling-4.5"] }, "maxLength": 10000 },
+        { "when": { "tier": ["pixverse-v7"], "mode": ["multi-reference"] }, "maxLength": 10000 },
+        { "when": { "tier": ["grok-imagine-video-1.5"], "mode": ["first-last-frame"], "$media.lastFrame": [0] }, "required": false }
+      ],
       "type": "textarea",
       "label": "提示词描述",
       "icon": "clapperboard",
@@ -407,6 +677,73 @@
         "精美二次元动漫风格，唯美动态光影，生动表情",
         "慢动作高速摄影，水滴飞溅，极具视觉冲击力"
       ]
+    },
+    {
+      "key": "style", "label": "表演风格", "type": "select", "advanced": true,
+      "showIf": { "tier": ["minimax-h3"] }, "default": 1,
+      "options": [
+        { "value": 1, "label": "1 · 文戏，细腻表情" },
+        { "value": 2, "label": "2 · 文戏，细腻表情" },
+        { "value": 3, "label": "3 · 武戏，高动态动作" },
+        { "value": 4, "label": "4 · 武戏，高动态动作" }
+      ]
+    },
+    {
+      "key": "seed", "label": "随机种子", "type": "integer", "advanced": true,
+      "showIf": { "tier": ["minimax-h3"] }, "min": 0, "max": 2147483647, "placeholder": "留空随机，0–2147483647"
+    },
+    {
+      "key": "negativePrompt", "label": "负面提示词", "type": "textarea", "advanced": true,
+      "showIf": { "tier": ["gemini-omni-1.2-flash"] }, "placeholder": "描述希望避免的内容"
+    },
+    {
+      "key": "extendSource", "label": "续写来源", "type": "select", "advanced": true,
+      "showIf": { "tier": ["muse-video"], "mode": ["extend"] }, "default": "upload",
+      "options": [{ "value": "upload", "label": "上传视频" }, { "value": "task", "label": "历史任务" }]
+    },
+    {
+      "key": "previousTaskId", "label": "原任务 ID", "type": "task-id", "advanced": true,
+      "showIf": { "tier": ["muse-video"], "mode": ["extend"], "extendSource": ["task"] },
+      "placeholder": "选择历史任务或填写上游任务 ID", "required": true
+    },
+    {
+      "key": "arrangement", "label": "镜头编排", "type": "select", "advanced": true,
+      "showIf": { "tier": ["muse-video"], "mode": ["multi-reference", "edit"] }, "default": "single",
+      "options": [
+        { "value": "single", "label": "单段视频" },
+        { "value": "scenes", "label": "多场景拼接", "availableWhen": { "mode": ["multi-reference"] } },
+        { "value": "keyframes", "label": "关键帧时间线" }
+      ]
+    },
+    {
+      "key": "scenes", "label": "场景", "type": "scenes", "advanced": true,
+      "showIf": { "tier": ["muse-video"], "mode": ["multi-reference"], "arrangement": ["scenes"] },
+      "min": 4, "max": 30, "maxCount": 10, "maxLength": 32000, "required": true
+    },
+    {
+      "key": "keyframes", "label": "关键帧", "type": "keyframes", "advanced": true,
+      "showIf": { "tier": ["muse-video"], "mode": ["multi-reference", "edit"], "arrangement": ["keyframes"] },
+      "durationField": "seconds", "maxLength": 32000, "required": true
+    },
+    {
+      "key": "generateAudio", "label": "生成同步音轨", "type": "switch", "advanced": true,
+      "showIf": { "tier": ["kling-4.5", "muse-video"] }, "default": true
+    },
+    {
+      "key": "audioPrompt", "label": "音效提示词", "type": "textarea", "advanced": true,
+      "showIf": { "tier": ["muse-video"], "generateAudio": [true] }, "placeholder": "描述环境声与音效"
+    },
+    {
+      "key": "watermark", "label": "添加水印", "type": "switch", "advanced": true,
+      "showIf": { "tier": ["kling-4.5"] }, "default": false
+    },
+    {
+      "key": "returnLastFrame", "label": "返回尾帧图片", "type": "switch", "advanced": true,
+      "showIf": { "tier": ["kling-4.5"] }, "default": false
+    },
+    {
+      "key": "draftTaskId", "type": "text", "label": "样片 ID",
+      "showIf": { "tier": ["kling-4.5"], "resolution": ["1080P"] }
     }
   ]
 }

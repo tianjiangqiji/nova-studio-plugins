@@ -13,6 +13,8 @@ my-plugin/
 
 ## Quick Start
 
+For optional seeds, scene and keyframe editors, task history, draft upgrades and last-frame links, see [advanced video controls](../README.md#optional-advanced-video-controls). Use `features.customControls` for fields and `features.upgrade` for draft upgrades.
+
 1. Copy this directory as `backend/plugins/<your-plugin-id>`
 2. Configure `manifest.json` (`mode: "script"`, models, and features)
 3. Implement `index.js` (`buildSubmit`, `buildQuery`, `parseTaskResult`)

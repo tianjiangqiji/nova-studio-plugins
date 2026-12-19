@@ -41,7 +41,7 @@ my-plugin/
 | [`_template-provider/`](_template-provider/) | 单文件供应商 | **内置/赞助商文本+图像模板**。仅含一个 `manifest.json`，含预设模型与 `modelRules` 示例。 |
 | [`_template-video/`](_template-video/) | 极简双文件 | **官方推荐视频模板**。基于 JS 纯函数驱动，自动推导 UI，复制它开始开发。 |
 | [`sora/`](sora/) | 极简双文件 | **OpenAI Sora 实战插件**。标准 JS 驱动，包含完整 fixtures。 |
-| [`ccode/`](ccode/) | 极简双文件 | **官方内置插件包**（文本 + 图像 + 视频三合一），随 Nova Studio Docker 镜像分发。 |
+| [`ccode/`](ccode/) | JS 驱动与独立 UI 配置 | **Ccode 2.2.0**，提供文本、图像和 14 个视频模型，含镜头编排、历史任务续写、样片转正示例。 |
 | [`_example-video/`](_example-video/) | 三 JSON 声明式 | 经典声明式模板（兼容原有规范）。 |
 
 > 以 `_` 开头的目录在宿主扫描时会自动跳过，因此可以将整个仓库直接克隆到 `backend/plugins/` 下。
@@ -144,6 +144,43 @@ cp -r _template-video my-plugin        # 视频或文本/图像/视频三合一�
 宿主就能自己算出：该提交哪个模型 ID、选了 Lite 之后分辨率里还剩哪些选项、切换档位后
 把不存在的取值收敛到哪里。上例中 Lite 没有 1080P，于是选中 Lite 后分辨率只剩一个
 选项并自动隐藏——这些都不需要你写任何条件。
+
+## 可选视频高级功能
+
+这些扩展沿用 `apiVersion: 1`。安装 Ccode 2.2.0 前请先升级 OSS 前后端，旧宿主会拒绝无法识别的字段类型。已有插件可以继续使用原来的字段。
+
+双文件插件在 `manifest.json` 的 `features.customControls` 中添加控件。使用独立 `ui.schema.json` 时，把控件写入 `fields`。`advanced: true` 将普通选择器、开关或文本放到高级设置中。第一个非高级 `textarea` 绑定主提示词。宿主按条件显示并校验控件，驱动从 `ctx.fields` 读取可见值。
+
+```json
+[
+  { "key": "seed", "label": "随机种子", "type": "integer", "min": 0, "max": 2147483647 },
+  { "key": "sound", "label": "生成音轨", "type": "switch", "advanced": true, "default": true },
+  { "key": "soundPrompt", "label": "音效", "type": "textarea", "advanced": true, "showIf": { "sound": [true] } },
+  { "key": "layout", "label": "镜头编排", "type": "select", "advanced": true, "default": "single",
+    "options": [{ "value": "single", "label": "单段" }, { "value": "cuts", "label": "多场景" }, { "value": "timeline", "label": "关键帧" }] },
+  { "key": "shots", "label": "场景", "type": "scenes", "min": 4, "max": 30, "maxCount": 10, "required": true, "showIf": { "layout": ["cuts"] } },
+  { "key": "frames", "label": "关键帧", "type": "keyframes", "durationField": "seconds", "required": true, "showIf": { "layout": ["timeline"] } }
+]
+```
+
+- `integer` 接收范围内的整数，留空时省略，`0` 会保留。`scenes` 和 `keyframes` 均传递有序的 `{ prompt, time }[]`。场景的 `time` 是每段整数秒数，关键帧的 `time` 从零起严格递增且小于 `durationField` 指向的总秒数。驱动负责映射为上游的 `duration` 或 `timestamp`。
+- `showIf` 匹配时显示，`hideIf` 匹配时隐藏。条件内各键取交集，同一键的候选值取并集。`rules` 按顺序叠加所有匹配的 `when`，可覆盖 `required`、`maxLength`、素材 `maxCount`、`extensions`、`maxBytes` 和 `durationLimit`。如 `{"when":{"tier":["short"]},"durationLimit":{"minSeconds":3,"maxSeconds":30}}` 只限制每段，增加 `maxTotalSeconds` 可限制该槽合计。主提示词可用 `"$media.lastFrame": [0]` 判断尾帧槽是否为空。
+- 历史续写使用 `type: "task-id"`。驱动在成功产物 `assets[]` 返回上游 `taskId`，宿主列出同插件、同模型的已完成记录，也允许手填 ID。使用 `lastFrameUrl` 提供 HTTP 或 HTTPS 尾帧链接。
+- 样片转正由独立 schema 的 `upgrade` 或双文件插件的 `features.upgrade` 启用。`when` 选择来源，`target` 覆盖目标档位，`idField` 指向目标下可见的 `text` 字段。`carryFields` 指定保留的原参数，其余使用默认值。驱动在产物中返回 `draftTaskId` 和可选的 `upgradeExpiresAt`（ISO 日期、秒或毫秒时间戳），缺省按完成时间加 `validHours` 计算。宿主在用户确认后创建一条新任务，并拦截本地历史中正在处理或已成功的重复转正。上游负责最终的有效期和次数限制。
+
+```json
+{
+  "upgrade": {
+    "when": { "resolution": ["480P"] },
+    "target": { "resolution": "1080P" },
+    "idField": "draftTaskId",
+    "carryFields": ["prompt", "seconds", "aspectRatio"],
+    "validHours": 168
+  }
+}
+```
+
+JS 驱动在 `buildSubmit` 中读取 `ctx.fields.draftTaskId`，转正时按上游要求省略原素材和普通生成参数。声明式插件可以在 `provider.json` 的 `poll.result.assets[]` 中为上述结果字段配置取值路径。完整示例见 [Ccode 字段配置](ccode/ui.schema.json) 和 [请求及结果映射](ccode/index.js)。
 
 ## 验证：不花额度就能确认插件是对的
 
